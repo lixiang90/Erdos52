@@ -10,9 +10,13 @@ a code length by at most \(1/(e\ell)\) in expected positive part,
 by \(p\log(q/p)\le q/e\) on \(p<q\). This proves data processing
 with \(\preceq\) for Markov chains, and permits omitting observations
 whose normalized mutual information tends to zero. On an event of
-probability at least \(\gamma>0\), recalculating any of the code lengths
-in its conditional law costs \(O(1/(\gamma\ell))\) in mean absolute
-difference, by the same estimate and the entropy of the indicator.
+probability at least \(\gamma>0\), recalculating a code length
+in the conditional law costs at most \((2/e+\log 2)/(\gamma\ell)\)
+in mean absolute difference. Indeed, mark the event by one bit.
+For the change \(a\) in code length use \(|a|=2a_+-a\).
+The mean decrease is bounded by the entropy of the bit divided
+by \(\ell\). Restricting the absolute error costs a factor at
+most \(1/\gamma\).
 Conditional independence in the original law thus gives negligible
 conditional information after restriction. We use this fact before
 introducing any fresh noise. We do not assert exact independence in
@@ -55,12 +59,19 @@ There is also absorption in the other direction,
 \begin{equation}\label{eq:absorb}
  \lim_m\cI(Z;Q_m\mid Z+M,R)=0.
 \end{equation}
-To prove this, add the label \(K_m+K'_m\) with an independent copy.
-It is independent of \(Z,M\) given \(R\). In the positive output
-entropy retain only the sum of the two labels, whose complement to
-\(Q_m\) is \(M+K'_m\). In the noise entropy retain both labels.
-Writing \(H_m=\cH(K_m\mid R)\), \(G_m=\cH(M+K_m\mid R)\), this bounds
-the left-hand quantity before the limit by
+Write \(B=K_m+K'_m\) with an independent copy and \(W=Z+M\).
+Adding \(B\) to the observation gives the upper bound
+\[
+ \cH(Q_m\mid W,B,R)+\cH(B\mid W,R)
+   -\cH(Q_m,B\mid Z,W,R).
+\]
+In the first term retain only \(W+B,R\) as labels. Since
+\(W+B-Q_m=M+K'_m\), this term is at most
+\(\cH(Q_m\mid R)+\cH(M+K'_m\mid R)-\cH(W+B\mid R)\).
+The second is at most \(\cH(B\mid R)\), and the entropy subtracted
+is exactly \(2\cH(K_m\mid R)\) by conditional independence.
+Writing \(H_m=\cH(K_m\mid R)\), \(G_m=\cH(M+K_m\mid R)\), we obtain
+the upper bound
 \[
  H_{m+1}+G_m-G_{2m+1}-2H_m+H_{2m}.
 \]

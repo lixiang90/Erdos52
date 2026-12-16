@@ -34,9 +34,12 @@ Given positive sets of size $n$ with both images of size at most $n^{2-x}$, put 
 | Result | Scope | Source |
 |---|---|---|
 | `Geometry.ArrayData.tower` | Compatible prime ideals, ordered projections and arbitrarily many continuations | [Tower.lean](Erdos52/Geometry/Tower.lean) |
+| `Geometry.ArrayData.prepared` | Positive linear growth of transcendence degree, independence over the relative algebraic closure and a nonzero Wronskian for the selected logarithmic derivatives | [Dimension.lean](Erdos52/Geometry/Dimension.lean), [LogFrame.lean](Erdos52/Geometry/LogFrame.lean), [Prepared.lean](Erdos52/Geometry/Prepared.lean) |
 | `Geometry.of_theorem_A` | Theorem A and `ResolutionInput` imply G, with degree-one discriminant and count evaluated explicitly | [Resolution.lean](Erdos52/Geometry/Resolution.lean) |
 | `Recovery.finite_recovery`, `uniform_recovery`, `labeled_recovery` | Nondegenerate recovery under G, including conditional labels and the cost of bad fibers | [Recovery.lean](Erdos52/Entropy/Recovery.lean), [Uniform.lean](Erdos52/Entropy/Uniform.lean), [Working.lean](Erdos52/Entropy/Working.lean) |
 | `Information.sources_of_examples` | Uniform and bounded-density independent draws at arbitrarily large entropy scales | [Source.lean](Erdos52/Entropy/Source.lean) |
+| `Information.Law.restrict_density` | Quantitative error for conditional code lengths under restriction to a positive-probability event | [Events.lean](Erdos52/Entropy/Events.lean) |
+| `Information.long_observation` | Absorption after the first limits, given finite observation laws with matching marginals and conditional factorizations | [Observations.lean](Erdos52/Entropy/Observations.lean) |
 | `family_of_estimates` | Scalar cases, five-step and two-term recurrences, and passage from approximate single-term estimates to the exact systems | [Reduction](Erdos52/Reduction/) |
 | `Information.shared_noise` | Finite pointwise information identity with an explicit dependence term | [Information.lean](Erdos52/Information.lean) |
 | `raw_prefix` and `mixed_layers` | Telescoping and weighted summation in Sections 8.3 and 8.5 | [Mixed.lean](Erdos52/Mixed.lean) |

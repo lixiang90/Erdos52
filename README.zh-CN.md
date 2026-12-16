@@ -40,10 +40,14 @@ Erdos52.sum_product_of_theorem_A
 | 文件 | 已形式化的内容 |
 |---|---|
 | [Tower.lean](Erdos52/Geometry/Tower.lean) | 用迭代超滤子构造素理想、证明保序投影相容和任意多的后续点可实现 |
+| [Dimension.lean](Erdos52/Geometry/Dimension.lean) 及 [FieldBasis.lean](Erdos52/Geometry/FieldBasis.lean) | 超越次数以固定正整数为增量线性增长，选定的坐标在分式域上给出相对超越基 |
+| [Independence.lean](Erdos52/Geometry/Independence.lean) 及 [LogFrame.lean](Erdos52/Geometry/LogFrame.lean) | 排除相对代数闭包上的附加线性关系，构造对数微分的对偶导子并证明 Wronskian 非零 |
 | [Resolution.lean](Erdos52/Geometry/Resolution.lean) | 由定理 A 和几何构造推出 G，包含次数一判别式和截断计数的推导 |
-| [Wronskian.lean](Erdos52/Geometry/Wronskian.lean) 及 [Poles.lean](Erdos52/Geometry/Poles.lean) | 广义 Wronskian、导数阶数、局部赋值条件下的行列式极点界。几何应用尚待接入 |
+| [Wronskian.lean](Erdos52/Geometry/Wronskian.lean) 及 [Poles.lean](Erdos52/Geometry/Poles.lean) | 广义 Wronskian、导数阶数、局部赋值条件下的行列式极点界。尚须证明解消模型满足这些局部条件 |
 | [Recovery.lean](Erdos52/Entropy/Recovery.lean) 及 [Working.lean](Erdos52/Entropy/Working.lean) | 从 G 完整推出有限熵恢复、统一误差和带标签的恢复估计，含退化事件代价 |
 | [Source.lean](Erdos52/Entropy/Source.lean) | 由正整数反例产生独立抽样的熵估计，含有界密度的重加权 |
+| [Events.lean](Erdos52/Entropy/Events.lean) 及 [Guessing.lean](Erdos52/Entropy/Guessing.lean) | 重算条件分布时的误差、条件码长的尾界与猜中概率上界 |
+| [Observations.lean](Erdos52/Entropy/Observations.lean) | 给定满足边缘熵等式及条件分解的有限实验和第一重极限，推出长观测的吸收项趋于零。仍须构造具体实验和耦合 |
 | [Reduction](Erdos52/Reduction/) | 标量分支、边界五步递推、双项递推，以及从有界近似单项约束取极限 |
 | [Information.lean](Erdos52/Information.lean) | 有限分布上共用噪声的逐样本恒等式，包括显式的相关项 |
 | [Mixed.lean](Erdos52/Mixed.lean) | 原始前缀正部的求和与混合层比较中末两项的权重 |

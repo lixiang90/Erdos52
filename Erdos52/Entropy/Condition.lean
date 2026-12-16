@@ -78,18 +78,9 @@ theorem cond_average (Y : Ω → β) (X : Ω → α) (hμ : ∀ i, 0 < μ.prob i
   exact (μ.tower X hμ (fun i j => -Real.log ((μ.given X i).atom Y (Y j)))
     (fun _ _ he => by rw [μ.given_eq he])).symm
 
-theorem cond_mono (Y : Ω → β) {X : Ω → α} {Z : Ω → γ} (hμ : ∀ i, 0 < μ.prob i)
-    (h : ∀ i j, X i = X j → Z i = Z j) : μ.cond Y X ≤ μ.cond Y Z := by
-  rw [μ.cond_average Y X hμ,μ.cond_formula Y Z hμ,← μ.tower X hμ
-    (fun i j => -Real.log ((μ.given Z i).atom Y (Y j)))
-    (fun i j he => by rw [μ.given_eq (h i j he)])]
-  apply sum_le_sum
-  intro i _
-  apply mul_le_mul_of_nonneg_left _ (μ.nonneg i)
-  have hs (j) : Y j ∈ univ.image Y := mem_image_of_mem _ (mem_univ j)
-  apply (μ.given X i).code_bound hs ((μ.given Z i).atom Y)
-    (fun _ _ => atom_nonneg _ _ _) _ (atom_sum _ hs).le
-  intro y _ hp
+theorem given_support (Y : Ω → β) {X : Ω → α} {Z : Ω → γ} (hμ : ∀ i, 0 < μ.prob i)
+    (h : ∀ i j, X i = X j → Z i = Z j) (i : Ω) (y : β)
+    (hp : 0 < (μ.given X i).atom Y y) : 0 < (μ.given Z i).atom Y y := by
   have hex : ∃ j, X j = X i ∧ Y j = y := by
     by_contra! hn
     have hz : (μ.given X i).atom Y y = 0 := by
@@ -104,6 +95,19 @@ theorem cond_mono (Y : Ω → β) {X : Ω → α} {Z : Ω → γ} (hμ : ∀ i, 
   apply lt_of_lt_of_le _ (atom_ge _ _ j)
   rw [μ.given_prob (hμ i),ite_eq_left (h _ _ hj)]
   exact div_pos (hμ j) ((hμ i).trans_le (μ.atom_ge Z i))
+
+theorem cond_mono (Y : Ω → β) {X : Ω → α} {Z : Ω → γ} (hμ : ∀ i, 0 < μ.prob i)
+    (h : ∀ i j, X i = X j → Z i = Z j) : μ.cond Y X ≤ μ.cond Y Z := by
+  rw [μ.cond_average Y X hμ,μ.cond_formula Y Z hμ,← μ.tower X hμ
+    (fun i j => -Real.log ((μ.given Z i).atom Y (Y j)))
+    (fun i j he => by rw [μ.given_eq (h i j he)])]
+  apply sum_le_sum
+  intro i _
+  apply mul_le_mul_of_nonneg_left _ (μ.nonneg i)
+  have hs (j) : Y j ∈ univ.image Y := mem_image_of_mem _ (mem_univ j)
+  apply (μ.given X i).code_bound hs ((μ.given Z i).atom Y)
+    (fun _ _ => atom_nonneg _ _ _) _ (atom_sum _ hs).le
+  exact fun y _ hp => μ.given_support Y hμ h i y hp
 
 theorem entropy_split {Y : Ω → β} {X : Ω → α} (h : ∀ i j, Y i = Y j → X i = X j) :
     μ.cond Y X = μ.entropy Y - μ.entropy X := by

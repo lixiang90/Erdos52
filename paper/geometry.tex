@@ -57,14 +57,23 @@ by a single further entry. These finitely many conditions can be
 imposed together with any principal open condition on the prefix.
 This gives \(m\) continuations in general position above one prefix.
 
-Write \(d_l=\dim V_l\). Two overlapping windows of length \(l\)
-have \(l-1\) common entries, so transcendence degrees give
-\(d_{l+1}\le2d_l-d_{l-1}\). The nonnegative integer increments become
-constant, say \(p\), after a prefix of length \(t_0\).
-If \(p=0\), the projection \(V_{t_0+1}\to V_{t_0}\) would be finite of
-bounded fiber size over a nonempty open set. This contradicts the
-preceding construction of arbitrarily many continuations.
-Thus \(p>0\).
+For each \(l\), mark the subsets of the next block's affine coordinates
+which are algebraically independent over the prefix field. These
+families decrease with \(l\). Indeed a polynomial relation can be
+shifted forward one place, and a nonzero coefficient stays nonzero
+by contraction. There are only finitely many subsets, so the family
+stabilizes after a prefix of length \(t_0\). A largest marked subset
+then gives a transcendence basis at every step. Write \(p\) for its
+size. The tower formula gives
+\(\dim V_{t_0+m}=\dim V_{t_0}+mp\).
+
+In fact the first affine coordinate is always transcendental over
+the prefix. Otherwise clear denominators in a relation of degree
+\(d\) and take a prefix at which one coefficient is nonzero. Above
+this prefix the ratio \(-u_1/u_0\) can take at most \(d\) values.
+Each value specifies a proper hyperplane in the sum hyperplane,
+containing at most \(b-1\) points in general position. Choosing
+more than \(d(b-1)\) continuations gives a contradiction, so \(p>0\).
 
 At the generic point of \(V_{t_0+m}\) let \(K\) be the field generated
 by the prefix, \(P_i=K(u^{(i)})\) the field of the \(i\)-th subsequent
@@ -75,13 +84,18 @@ block over the prefix, and \(F\) the total field. Each marked extension
 \]
 The \(b+1\) coordinates of one block span a space of dimension \(b\)
 over the relative algebraic closure \(K'\) of \(K\) in \(P\).
-Otherwise multiply all conjugates of an additional linear relation
-over a finite normal extension. This gives a polynomial over \(K\)
-vanishing on every block. In an algebraic closure of \(F\), all
-blocks would then lie in a fixed finite union of proper hyperplanes
-of the sum hyperplane. Taking \(m\) larger than the number of these
-hyperplanes times \(b-1\) contradicts the independence conditions,
-which hold at the generic point by the polynomial tests.
+To see this, omit the final coordinate. A nonzero relation over
+\(K'\) would have coefficients \(c_j\) annihilated by nonzero
+polynomials over \(K\) of degrees \(d_j\). The \(m\) embeddings of
+\(P\) into \(F\) agree on \(K\), so the coefficient vectors have at
+most \(\prod_j d_j\) distinct images. Taking
+\(m>(b-1)\prod_j d_j\) forces \(b\) blocks into the same proper
+hyperplane. Their determinant is nonzero at the generic point by
+general position and the polynomial tests. Equivalently, as in the
+formal proof, all these fields embed by evaluation into the
+ultrapower of \(\bbQ\) for the \(t_0+m\) tuple test. A common
+nonzero relation there specializes to a nonzero rational relation
+on a set of samples belonging to the ultrafilter, which is impossible.
 
 \subsection{Differentiating the blocks}
 Choose a transcendence basis \(x_1,\ldots,x_p\) of \(P/K\) from

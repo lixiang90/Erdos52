@@ -1,6 +1,6 @@
 module
 
-public import Erdos52.Geometry.Tower
+public import Erdos52.Geometry.Prepared
 public import Erdos52.Geometry.Tuples
 
 /-! Interface for the unresolved birational construction. The remaining
@@ -36,7 +36,7 @@ structure OpenModel (I : Ideals b) (t m : ℕ) extends LogPair where
 
 /-- Outstanding geometric premise, separate from Theorem A. -/
 def ResolutionInput : Prop :=
-  ∀ b : ℕ, 2 ≤ b → ∀ I : Ideals b, Tower I → ∃ t : ℕ,
+  ∀ b : ℕ, 2 ≤ b → ∀ I : Ideals b, Prepared I → ∃ t : ℕ,
     ∀ m : ℕ, 0 < m → Nonempty (OpenModel I t m)
 
 def OpenModel.toTuple (A : ArrayData b) (T : OpenModel A.locus t m) :
@@ -57,7 +57,7 @@ def OpenModel.toTuple (A : ArrayData b) (T : OpenModel A.locus t m) :
 
 theorem tuple_construction (h : ResolutionInput) : TupleConstruction := by
   intro b hb A
-  obtain ⟨t,ht⟩ := h b hb A.locus A.tower
+  obtain ⟨t,ht⟩ := h b hb A.locus (A.prepared hb)
   refine ⟨t,fun m hm => ?_⟩
   obtain ⟨T⟩ := ht m hm
   exact ⟨T.toTuple A⟩

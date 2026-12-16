@@ -158,17 +158,22 @@ toolchain. The other two are open proof obligations.
 \item \texttt{ResolutionInput} requires the geometric construction
 in Appendix~\ref{sec:geometry} on an open subset of the tuple locus,
 including bigness, the height comparison and the local condition
-on boundary hits. The prime ideals, their projection law, realization
-in high rows, degree-one counting and the deduction of G from
-these data and Theorem~A are checked. The generalized Wronskian
-and determinant estimates are checked separately under their local
-hypotheses. Their application on a resolution remains open.
+on boundary hits. Lean constructs the prime ideals, proves positive
+linear growth of transcendence degree, and obtains the nonzero
+Wronskian using the derivations dual to the chosen logarithmic
+differentials. The local valuation estimates still require
+geometric hypotheses. The deduction of G from the model and
+Theorem~A, including degree-one counting, is checked.
 \item \texttt{PathInput} requires the passage from normalized
 experiments and labeled recovery to the base and cell inequalities,
 the short path bounds, and bounded arbitrarily accurate single-term
-estimates. It includes the long-observation arguments and the
-selection of simultaneous cells. The finite shared-noise identity,
-prefix summation and mixed-layer counting are checked separately.
+estimates. The code checks the error under event restriction and
+the absorption limit \eqref{eq:absorb} given finite experiments
+with the specified marginals, factorizations and first limits.
+Constructing and coupling the required experiments, switching,
+and simultaneous cell selection remain open. The shared-noise
+identity, prefix summation and mixed-layer counting are checked
+separately.
 \end{itemize}
 
 Lean proves the finite recovery bound of Section~\ref{sec:er} from G

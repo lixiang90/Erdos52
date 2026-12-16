@@ -2,6 +2,8 @@ module
 
 public import Erdos52.Reduction.HighProfile
 public import Erdos52.Reduction.InteriorProfile
+public import Erdos52.Entropy.Guessing
+public import Erdos52.Entropy.Observations
 public import Erdos52.Entropy.Source
 public import Erdos52.Entropy.Working
 
@@ -20,8 +22,9 @@ structure PathEstimates (p : Scalars) (N : ℝ) : Prop where
     p.Second N ∧ p.TwoTests N ∧ Approaches (Interior.Single p N)
 
 /-- Open: construct the limiting scalar data and the bounded approximate
-single-term estimates from normalized experiments. Includes the long
-observations, switching, cell selection and endpoint comparisons. -/
+single-term estimates from normalized experiments. Includes realizing
+and coupling the observation laws, switching, cell selection and
+endpoint comparisons. See Information.long_observation for absorption. -/
 def PathInput : Prop :=
   Recovery.LabeledRecovery → ∀ N : ℝ, 1 < N → N < 15/2 →
     Information.Sources N → ∃ p : Scalars, PathEstimates p N
