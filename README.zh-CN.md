@@ -14,6 +14,19 @@ $$
 
 **这是一份待独立复核的条件性研究稿。** 假设 G 断言，在共同素因子的总对数权重受最小高度控制时，坐标均非零、坐标和为零且处于线性一般位置的有理射影点数有一致上界。准确陈述见第 1 节。附录 A 给出由 [OpenAI 预印本定理 A](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L296) 的有理点情形推出 G 的论证。文中将该预印本的截断 Vojta 不等式作为外部假设。本项目借助 OpenAI Codex 编写，与所引预印本的作者相互独立。
 
+## 当前形式化结论
+
+[主定理](Erdos52.lean)的类型为
+
+```lean
+Erdos52.sum_product_of_theorem_A
+  (a : OAI.NumberTheory.Vojta.TruncatedHeightInequality)
+  (resolution : Erdos52.Geometry.ResolutionInput)
+  (paths : Erdos52.Reduction.PathInput) : Erdos52.Bound
+```
+
+**除定理 A 外，仍有两项待证明的前提。** [ResolutionInput](Erdos52/Geometry/Resolution.lean) 要求在元组代数簇的主开集上构造几何模型，包括大线丛、高度比较和边界约化。[PathInput](Erdos52/Reduction/Paths.lean) 要求从熵实验推导路径和小格估计，包括具有任意小误差的单项约束。两者都是显式参数。仅以定理 A 为前提的形式化尚未完成。详细依赖见[证明地图](FORMALIZATION.md)。
+
 ## 证明分成哪几步
 
 1. 假设存在任意大的正整数集，大小为 $n$，和集、积集都不超过 $n^{2-x}$。用 $x\log n$ 归一化，写 $N=1/x$。
@@ -26,6 +39,12 @@ $$
 
 | 文件 | 已形式化的内容 |
 |---|---|
+| [Tower.lean](Erdos52/Geometry/Tower.lean) | 用迭代超滤子构造素理想、证明保序投影相容和任意多的后续点可实现 |
+| [Resolution.lean](Erdos52/Geometry/Resolution.lean) | 由定理 A 和几何构造推出 G，包含次数一判别式和截断计数的推导 |
+| [Wronskian.lean](Erdos52/Geometry/Wronskian.lean) 及 [Poles.lean](Erdos52/Geometry/Poles.lean) | 广义 Wronskian、导数阶数、局部赋值条件下的行列式极点界。几何应用尚待接入 |
+| [Recovery.lean](Erdos52/Entropy/Recovery.lean) 及 [Working.lean](Erdos52/Entropy/Working.lean) | 从 G 完整推出有限熵恢复、统一误差和带标签的恢复估计，含退化事件代价 |
+| [Source.lean](Erdos52/Entropy/Source.lean) | 由正整数反例产生独立抽样的熵估计，含有界密度的重加权 |
+| [Reduction](Erdos52/Reduction/) | 标量分支、边界五步递推、双项递推，以及从有界近似单项约束取极限 |
 | [Information.lean](Erdos52/Information.lean) | 有限分布上共用噪声的逐样本恒等式，包括显式的相关项 |
 | [Mixed.lean](Erdos52/Mixed.lean) | 原始前缀正部的求和与混合层比较中末两项的权重 |
 | [Linear.lean](Erdos52/Linear.lean) | 稀疏整数线性组合、最大值分支和矛盾证书的正确性 |
@@ -34,16 +53,17 @@ $$
 | [Integer.lean](Erdos52/Integer.lean) | 从排除任意大的正整数反例到全体非空整数集的一致下界 |
 | [Erdos52.lean](Erdos52.lean) | 参数门槛 `threshold` 和带假设的定理 `sum_product` |
 
-最终定理的类型是 `EntropyReduction → Bound`。其中 `EntropyReduction` 要求，对于 $2/15<x<1$，任意大的正整数反例能产生四组含参数约束之一的解。几何输入、熵与极限论证、同时选取小格，以及从这些推导到代码中具体约束的对应关系，仍须核查论文。**完整的端到端形式化尚未完成。**
+保留原有的 `sum_product : EntropyReduction → Bound`。新定理 `entropyReduction` 已将这一中间命题归结为 G 与 `PathInput`。公理审计和数学前提需要分开看。审计通过只保证证明没有额外引入公理，不能消去定理签名中列出的假设。
 
 ## 本地复核
 
-在仓库根目录执行以下命令。前三条只需 Python 3.10 或更高版本的标准库。
+在仓库根目录执行以下命令。前四条只需 Python 3.10 或更高版本的标准库。
 
 ```sh
 python -B -S certificates/check_mixed_layers.py
 python -B -S certificates/test_checker.py
 python -B -S scripts/export_lean.py --check
+python -B -S scripts/export_profiles.py --check
 ```
 
 四组证书共含 3,766 个分支节点、5,708 个矛盾叶子、104,082 个正整数权重。额外测试检查了 3,960 个前缀与正部计数实例，并验证检查器拒绝 12 种损坏样例。`--check` 会核对所有生成文件和可读的约束列表。
@@ -51,7 +71,7 @@ python -B -S scripts/export_lean.py --check
 安装 [elan](https://github.com/leanprover/elan) 后可运行以下命令。项目锁定 Lean 和 mathlib 的 v4.36.0。首次执行需要下载依赖，最大一组证明可能需要几分钟。
 
 ```sh
-lake exe cache get Mathlib.Algebra.Order.Field.Rat Mathlib.Algebra.Order.Ring.Cast Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Card Mathlib.Data.Finset.Union Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity
+lake exe cache get
 lake build
 lake env lean Audit.lean
 ```

@@ -13,78 +13,118 @@ Assume G. Let \(F,G_0\) be independent random vectors in
 uniformly for fixed \(b,C\).
 \end{lem}
 \begin{proof}
-Fix \(0<\theta<1\) and maximize
-\(\Phi=\theta(H(F)+H(G_0))-H(FG_0)\) over pairs of independent
-restrictions of the original distributions to positive-mass subsets.
-At a maximum, every group homomorphism into \(\bbZ\), applied to the
-two vectors to yield \(A,B\), satisfies
+Write \(G=G_0\) in this proof. We prove the finite estimate
+\[
+ \Phi=\theta\big(H(F)+H(G)\big)-H(FG)
+       \le 2^b\log(2)/\gamma(b,\theta),\qquad 0<\theta<1 .
+\]
+All sample spaces below have been restricted to their positive atoms.
+Maximize \(\Phi\) over pairs of independent restrictions of the
+original laws to nonempty subsets. This is a finite maximization.
+
+\paragraph{Integer queries.}
+Let \(A\) and \(B\) be integer-valued functions of the two inputs
+separately, with \(A+B\) determined by the output. At a maximum,
 \begin{equation}\label{eq:query}
- H(A+B)\le\theta(H(A)+H(B)).
+ H(A+B)\le\theta\big(H(A)+H(B)\big).
 \end{equation}
-Indeed, \(A+B\) is a function of the output. Subtract its entropy,
-condition on \(A,B\) separately, and bound the remaining conditional
-objectives by the maximum.
+Indeed, subtract \(H(A+B)\) from the output entropy and condition
+further on \(A,B\). The residual input laws on each pair of fibers
+are independent restrictions. Their average objective is at most
+the maximum, which gives \eqref{eq:query}.
 
-If \(A\) is nonconstant, no atom of \(A\) can have probability
-\(1-\alpha\) or more, for a sufficiently small \(\alpha=\alpha(\theta)>0\).
-Here are the details. Suppose \(u\le\alpha\) is the probability that
-\(A\) misses its mode. If \(B\) has no atom larger than
-\(1-\sqrt\alpha\), then \(H(B)\ge\sqrt\alpha\). Given \(A+B\), send
-the indicator of a miss and send \(B\) only on a miss, at cost
-\(h_2(u)+uH(B)\), with \(h_2\) the binary entropy. Otherwise write
-\(v\le\sqrt\alpha\) for the miss probability of \(B\). Indicate a
-simultaneous miss and send \(A\) in that case. In the remaining case
-the sum detects a single miss and one bit tells which variable missed.
-This costs at most
+Here is a finite proof of the uniform atom bound used below. Write
+\(p_x=\Pr(A=x), q_y=\Pr(B=y), R_z=\Pr(A+B=z)\), and set
+\(S=H(A)+H(B)\). For any real costs \(K(x,y)\) on the product of the
+supports with \(\sum_{x,y}R_{x+y}\exp(-K(x,y))\le1+d\), one has
 \[
- h_2(uv)+(u+v)\log 2+uvH(A\mid A\text{ misses}).
+ S-H(A+B)\le \bbE K(A,B)+d.
 \]
-Both costs are \(o_{\alpha\to0}(H(A)+H(B))\), by
-\(h_2(uv)\ll\sqrt{uv}\), \(H(A)+H(B)\ge(u+v)\log(1/\sqrt\alpha)\)
-in the second case, and independence. This contradicts \eqref{eq:query}.
+Apply \(\log t\le t-1\) to \(t=R_{x+y}\exp(-K(x,y))/(p_xq_y)\)
+and sum with weights \(p_xq_y\).
 
-Consider any active relation among at least three terms, with known
-nonzero rational coefficients, normalized by its first term. The terms
-at this stage are original coordinates times known constants, including
-the original constant coordinate. Valuations of their ratios are
-homomorphisms of \(F\) plus constants. If a prime occurs in the primitive
-coordinates of some normalized point, a ratio has nonzero valuation
-there. The preceding claim shows that this prime occurs with probability
-at least \(\alpha\), including the case of a constant nonzero valuation.
-For the union \(J\) of such primes we have
-\(\bbE\wt(T(u))\ge\alpha\wt(J)\).
-On a set of probability at least \(\alpha/2\), the weight is at least
-\(\alpha\wt(J)/2\). Since \(\wt(T(u))\le(b+1)h_{\rm pr}(u)\),
-G applies to every subset in general position there, also when
-\(J\) is empty.
-
-Take a maximal subset in general position. Its size is bounded, so
-the points are covered by boundedly many proper linear subspaces of
-the sum hyperplane. Indeed each further point lies in the span of
-fewer than the vector-space dimension of that hyperplane many chosen
-points, and one can also use their individual spans. On a positive
-fraction we have a fixed extra rational relation. Subtract a multiple
-of the sum relation to cancel a coordinate. Choose a minimal vanishing
-subblock for the new coefficients and restrict to a fixed such choice.
-This gives a nondegenerate relation on a proper block of at least two
-terms. Solve for its ratios first and compress it in the original
-relation. Its original sum is nonzero by nondegeneracy. It becomes a
-known nonzero multiple of a representative term, and the shorter
-relation is again nondegenerate. A two-term relation fixes its ratio
-directly.
-
-For precision about the cost, a restriction \(J'\) of the first vector
-of probability \(p\ge\gamma(b,\theta)>0\) at a maximum satisfies
+Fix symbols \(a,b'\), let \(u=1-p_a,\ v=1-q_{b'}\), and denote the
+miss indicators by \(I_x=\ind_{x\ne a}, J_y=\ind_{y\ne b'}\).
+Using \(K=I_x(-\log d-\log q_y)\) for \(d>0\) gives
 \[
- \Phi\le\theta\log2+p\Phi_{J'}+(1-p)\Phi_{(J')^c}.
+ S-H(A+B)\le u(-\log d+H(B))+d .
 \]
-Thus \(\Phi_{J'}\ge\Phi-\theta\log(2)/\gamma\). Maximize again after
-each restriction, always on the full vectors. Previously fixed ratios
-remain fixed. A split of a relation of length \(d\) gives lengths
-\(e,d-e+1\), with \(2\le e<d\), so the number of restrictions is bounded
-in terms of \(b\). Finally the first vector is fixed and \(\Phi\le0\).
-The original objective is \(O_{b,\theta}(1)\). Let \(n\) tend to
-infinity and then let \(\theta\) tend to one.
+Indeed the slice \(x=a\) contributes at most one to the codeweight,
+and the rest contributes at most \(d\sum_y q_y\). A second choice is
+\(K=I_x(\log 2-\log q_y)+J_y(\log 2-\log p_x)\).
+Its codeweight is bounded pointwise by
+\[
+ \tfrac12\ind_{x=a}R_{a+y}+\tfrac12\ind_{y=b'}R_{x+b'}
+          + I_x p_x q_y .
+\]
+Consequently
+\[
+ S-H(A+B)\le (u+v)\log 2+uH(B)+vH(A)+u .
+\]
+
+Put \(r=(1-\theta)/4,\ s=\min(r,\exp(-2/r)),\
+d=rs,\ \alpha=\min(s,d/(1-\log d))\).
+Suppose \(A\) is nonconstant and \(u\le\alpha\), so \(S>0\).
+If every \(b'\) has \(v>s\), then \(H(B)\ge s\) by
+\(-\log q_y\ge 1-q_y\). The first cost is at most \(3rS\).
+Otherwise choose \(b'\) with \(v\le s\). Every off-symbol atom on
+either side has mass at most \(\exp(-2/r)\). Thus
+\(2u\le rH(A)\) and \(2v\le rH(B)\), so the second cost is at most
+\(2rS\). Both estimates contradict \eqref{eq:query}.
+
+\paragraph{A decreasing integer.}
+Count the subsets of the \(b\) coordinate functions of \(F\)
+whose rational linear span on the current sample space does not
+contain the constant function \(1\). Restriction can only decrease
+this count. Unless \(F\) is constant, its nonconstant coordinates
+have a nonzero constant sum, by nondegeneracy and \(\sum_j F_j=1\).
+Choose a smallest subset of them spanning \(1\), and write
+\[
+             \sum_{j\in S_0} c_jF_j=1,\qquad k=|S_0|\ge2 .
+\]
+Every \(c_j\) is nonzero. Take primitive representatives of the
+points with coordinates \(((c_jF_j)_{j\in S_0},-1)\).
+A prime in the support of a point divides some but not all
+primitive coordinates. Thus some difference of two coordinate
+valuations is nonzero there. This difference is an integer query
+of the first input, paired with the corresponding valuation difference
+on \(((G_j)_{j\in S_0},1)\). Their sum is determined by \(FG\).
+The atom bound, including the immediate case of a constant nonzero
+query, gives occurrence probability at least \(\alpha\) for each
+prime in the union \(J\).
+
+Now \(\bbE\wt(T)\ge\alpha\wt(J)\). Since \(\wt(T)\le\wt(J)\),
+the event \(\wt(T)\ge\alpha\wt(J)/2\) has probability at least
+\(\alpha/2\), also for \(J=\varnothing\). On this event
+\(\wt(J)\le 2(k+1)h_{\rm pr}/\alpha\) by the coordinate product
+bound. Hypothesis~\ref{hyp:g} bounds the size of any subset in
+general position there by \(B=B(k,\alpha)\).
+Take a maximal such subset. Every further point lies in the span
+of fewer than \(k\) of its elements, by taking a dependence
+witnessing failure of general position. The chosen points themselves
+are covered by their individual spans. Each span is annihilated by
+a nonzero rational linear form on the first \(k\) coordinates.
+There are at most \(2^B\) spans. Hence with probability at least
+\(\gamma>0\) we have a fixed relation
+\(\sum_{j\in S_0}a_jc_jF_j=0\), with \(a\ne0\). Take the minimum
+of the positive bounds \(\alpha/(2\cdot 2^B)\) over \(2\le k\le b\).
+Subtract the relation divided by a nonzero \(a_j\) from the
+representation of \(1\). This makes \(S_0\setminus\{j\}\) span
+\(1\) on the event. The count has strictly decreased.
+
+\paragraph{Cost of restriction.}
+For the event of probability \(p\ge\gamma\), the chain rule and
+conditioning give
+\[
+ \Phi\le\theta\log 2+p\Phi_{\rm event}+(1-p)\Phi_{\rm complement}.
+\]
+The last term is zero for \(p=1\). At a maximum this gives
+\(\Phi_{\rm event}\ge\Phi-\log(2)/\gamma\). Maximize again,
+always on the full vectors. There can be at most \(2^b\) paid
+restrictions. When \(F\) is constant, multiplication by it is
+injective and \(\Phi\le0\). This proves the finite estimate.
+For polynomial supports, \(H(F)+H(G)\le 2C\log n\). First choose
+\(\theta\) sufficiently close to one, then take \(n\) large.
 \end{proof}
 
 \paragraph{Working form.}
@@ -97,11 +137,17 @@ multipliers \(K_i\) give
  H((T_i)_i\mid C)\le\sum_i I(T_i;T_iK_i\mid C_i)+o(\ell)
 \end{equation}
 where each \(C_i\) can be any part of \(C\).
-Normalize by the sum and apply Lemma~\ref{lem:er} conditionally.
-The noise entropy adds, and the output entropy is bounded by the sum
-of the marginal output entropies with fewer labels. The exceptional
-event costs \(o(\ell)\) by revealing its indicator and then the terms
-on that event. More generally an exceptional probability \(\delta\)
-costs \(O(\delta\log|\supp (T_i)_i|+1)\). In applications with long
-noise, first fix its length. The support bound for the exceptional
-terms themselves is independent of the lengths of auxiliary labels.
+Here the multipliers are nonzero and independent of one another and
+of the old variables. More precisely, if the terms have joint support
+in \(S\), the failure probability is \(\delta\), and
+\(\log |S|+H((K_i)_i)\le D\ell\), the error can be taken to be
+\(\eps\ell+\delta\log |S|\) for sufficiently large \(\ell\) depending
+only on arity, \(D\) and \(\eps>0\). Mark failure at cost \(\log 2\).
+On good fibers normalize by the sum and apply Lemma~\ref{lem:er}
+with half the tolerance. On bad fibers the product entropy still
+dominates the noise entropy, by conditioning on the terms.
+Remove the mark from the output labels and bound the joint output
+entropy by the sum of the marginal output entropies with the smaller
+labels \(C_i\). Subtract the noise entropy, which adds over coordinates.
+For long noise first fix its length. The coefficient of \(\delta\)
+is independent of the lengths of auxiliary labels.

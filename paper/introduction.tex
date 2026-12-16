@@ -41,7 +41,10 @@ Throughout the proof let
  \ell=x\log n,\qquad N=1/x,\qquad N_0=29/4,\qquad N<15/2.
 \]
 Thus the sets have logarithmic size \(N\) in units of \(\ell\), and
-both two-fold images have logarithmic size at most \(N-1\).
+both two-fold images have logarithmic size at most \(2N-1\).
+For two independent uniform draws the entropy of one draw is \(N\)
+in these units. Subtracting it bounds each first entropy increment
+by \(N-1\).
 We first obtain constraints at the actual \(N\), then show that
 these force \(N>N_0\). Thus no such sequence exists when \(x>4/29\).
 Given \(\eps>0\), use
@@ -69,8 +72,8 @@ No optimality among all such tests is asserted.
 
 \paragraph{Logical scope.}
 The finite contradiction is a theorem over ordered fields.
-The passage from a sequence of sets to a real solution of one
-of these systems is the main mathematical claim that still needs
-independent checking. In the Lean files this passage appears explicitly
-as the argument \texttt{EntropyReduction}. In particular the Lean build
-alone does not establish Theorem~\ref{thm:main}.
+The proof files now derive \texttt{EntropyReduction} from G and a
+separate input on paths and limiting cells. A second input concerns
+the geometry needed to obtain G from Theorem~A. Section~\ref{sec:cert}
+specifies the two obligations still open. In particular the Lean
+build alone does not establish Theorem~\ref{thm:main}.

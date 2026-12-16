@@ -14,12 +14,30 @@ Here $54/29=1.8620689655\ldots$ and the gap to the conjectured exponent $2$ is $
 
 **Review status.** The paper gives a proposed deduction of G from the rational-point case of the truncated Vojta inequality in [Theorem A of the cited OpenAI preprint](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L296). The preprint's statement is treated as an external hypothesis. Both the geometry and the entropy reduction require independent review. The project was developed with OpenAI Codex. It is independent of the authors of the cited preprint.
 
+## Current Lean theorem
+
+The assembled proof in [Erdos52.lean](Erdos52.lean) has type
+
+```lean
+Erdos52.sum_product_of_theorem_A
+  (a : OAI.NumberTheory.Vojta.TruncatedHeightInequality)
+  (resolution : Erdos52.Geometry.ResolutionInput)
+  (paths : Erdos52.Reduction.PathInput) : Erdos52.Bound
+```
+
+**Two project obligations remain in addition to Theorem A.** [ResolutionInput](Erdos52/Geometry/Resolution.lean) asks for a geometric model over a principal open of the tuple locus. [PathInput](Erdos52/Reduction/Paths.lean) asks for the limiting scalar data and the bounded approximate single-term estimates. Neither is declared as an axiom. The proof of [entropy recovery](Erdos52/Entropy/Recovery.lean) from G is complete. The later analytic reduction still needs work. The [proof map](FORMALIZATION.md) describes the dependencies and what remains to be built.
+
 ## What the proofs establish
 
 Given positive sets of size $n$ with both images of size at most $n^{2-x}$, put $N=1/x$. The paper constructs constraints using repeated sampling at both endpoints of a product. The last comparison permits different numbers of earlier records on different branches. It leads to the weights $m,m-1,\ldots,2,2$ in Section 8.5.
 
 | Result | Scope | Source |
 |---|---|---|
+| `Geometry.ArrayData.tower` | Compatible prime ideals, ordered projections and arbitrarily many continuations | [Tower.lean](Erdos52/Geometry/Tower.lean) |
+| `Geometry.of_theorem_A` | Theorem A and `ResolutionInput` imply G, with degree-one discriminant and count evaluated explicitly | [Resolution.lean](Erdos52/Geometry/Resolution.lean) |
+| `Recovery.finite_recovery`, `uniform_recovery`, `labeled_recovery` | Nondegenerate recovery under G, including conditional labels and the cost of bad fibers | [Recovery.lean](Erdos52/Entropy/Recovery.lean), [Uniform.lean](Erdos52/Entropy/Uniform.lean), [Working.lean](Erdos52/Entropy/Working.lean) |
+| `Information.sources_of_examples` | Uniform and bounded-density independent draws at arbitrarily large entropy scales | [Source.lean](Erdos52/Entropy/Source.lean) |
+| `family_of_estimates` | Scalar cases, five-step and two-term recurrences, and passage from approximate single-term estimates to the exact systems | [Reduction](Erdos52/Reduction/) |
 | `Information.shared_noise` | Finite pointwise information identity with an explicit dependence term | [Information.lean](Erdos52/Information.lean) |
 | `raw_prefix` and `mixed_layers` | Telescoping and weighted summation in Sections 8.3 and 8.5 | [Mixed.lean](Erdos52/Mixed.lean) |
 | `no_obstruction` | The four explicit systems at $N=29/4$ are inconsistent | [Linear.lean](Erdos52/Linear.lean) and the generated proofs below |
@@ -27,29 +45,30 @@ Given positive sets of size $n$ with both images of size at most $n^{2-x}$, put 
 | `from_no_examples` | From exclusion of arbitrarily large positive examples to the bound for all nonempty integer sets, with a uniform constant | [Integer.lean](Erdos52/Integer.lean) |
 | `sum_product` | **Conditional on `EntropyReduction`** | [Erdos52.lean](Erdos52.lean) |
 
-All names above are in the `Erdos52` namespace. The final theorem has type `EntropyReduction → Bound`. The premise says that for $2/15<x<1$, arbitrarily large positive examples yield a solution of one of the parametric systems at $1/x$. Its proposed proof, including translation of the entropy arguments into the formal input rows, is on paper. **A successful build alone does not prove the sum–product bound from G.**
+All names above are in the `Erdos52` namespace. The original `sum_product` theorem remains available. The new `entropyReduction` theorem derives its premise from G and `PathInput`. A build verifies an implication. The exponent has not been certified from Theorem A alone.
 
 ## Reproduce the checks
 
-Run from the repository root. The three Python checks use only the standard library of Python 3.10 or newer.
+Run from the repository root. The four Python checks use only the standard library of Python 3.10 or newer.
 
 ```sh
 python -B -S certificates/check_mixed_layers.py
 python -B -S certificates/test_checker.py
 python -B -S scripts/export_lean.py --check
+python -B -S scripts/export_profiles.py --check
 ```
 
-The first command reconstructs all inequalities over the rationals and checks integer cancellation at every leaf. The second tests the prefix coefficients and rejects corrupted proofs. The last compares the generated Lean files and row lists with the committed copies.
+The first command reconstructs all inequalities over the rationals and checks integer cancellation at every leaf. The second tests the prefix coefficients and rejects corrupted proofs. The last two compare the generated Lean files and row lists with the committed copies.
 
-Install Lean through [elan](https://github.com/leanprover/elan). The toolchain and mathlib are pinned to v4.36.0. The initial build needs network access for dependencies. To limit the mathlib cache download to the imports used here, run
+Install Lean through [elan](https://github.com/leanprover/elan). The toolchain and mathlib are pinned to v4.36.0. The initial build needs network access for dependencies. For the mathlib dependencies and the full check, run
 
 ```sh
-lake exe cache get Mathlib.Algebra.Order.Field.Rat Mathlib.Algebra.Order.Ring.Cast Mathlib.Tactic.Ring Mathlib.Analysis.SpecialFunctions.Pow.Real Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Card Mathlib.Data.Finset.Union Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity
+lake exe cache get
 lake build
 lake env lean Audit.lean
 ```
 
-The largest proof, `Interior.lean`, can take several minutes to check. The Lean build consumes only the committed Lean sources and dependencies. [Audit.lean](Audit.lean) prints the definitions of the target and the open premise, then reports the axioms of the main results. The expected list contains only `propext`, `Classical.choice` and `Quot.sound`. There are no project axioms, proof placeholders or native decision procedures.
+The largest proof, `Interior.lean`, can take several minutes to check. The Lean build consumes only the committed Lean sources and dependencies. [Audit.lean](Audit.lean) prints the definitions of the target and open premises, then reports the axioms of the main results. The expected list contains only `propext`, `Classical.choice` and `Quot.sound`. There are no project axioms, proof placeholders or native decision procedures.
 
 ## Inspect the four certificates
 
@@ -65,7 +84,7 @@ Each row means that its value is nonnegative. Within a clause at least one row m
 
 [The system builder](certificates/check_mixed_layers.py) specifies the rational expressions in Section 9. [The checker](certificates/maximum_branches.py) follows the tree in [the compressed certificate](certificates/check_mixed_layers.json.gz). At a split it uses a row with maximal value among the stored rational representatives. The generated Lean proofs preserve those comparisons using a common positive denominator.
 
-For development, `python -B -S scripts/export_lean.py` regenerates the derived files. The optional `--build` mode of the system builder searches for a replacement certificate and overwrites the compressed file after verification. It uses NumPy and SciPy's internal HiGHS interface. This search is unnecessary for any check above.
+For development, `python -B -S scripts/export_lean.py` regenerates the certificate files. Run `python -B -S scripts/export_profiles.py` afterwards to refresh the single-term inputs and their limit proofs. The optional `--build` mode of the system builder searches for a replacement certificate and overwrites the compressed file after verification. It uses NumPy and SciPy's internal HiGHS interface. This search is unnecessary for any check above.
 
 ## Compile the manuscript
 

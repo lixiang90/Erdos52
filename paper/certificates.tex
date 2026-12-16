@@ -149,16 +149,32 @@ cases from any sequence in Section~\ref{sec:intro}. Proposition
 section completes the proposed proof of Theorem~\ref{thm:main}.
 
 \paragraph{Formal boundary.}
-The unconditional Lean results cover the four explicit subsystems,
-the parameter bound, the corrected identity of Section~\ref{sec:terminal},
-the scalar telescoping in \eqref{eq:raw}, the weighted summation from
-\eqref{eq:beforecount} and the general
-passage from exclusion of positive examples to \eqref{eq:goal}.
-The theorem \texttt{Erdos52.sum\_product} assumes
-\texttt{EntropyReduction}, which says that arbitrarily large positive
-examples at a fixed \(2/15<x<1\) yield a model of at least one of the
-four parametric subsystems at \(N=1/x\). This premise includes the application of the
-geometric input, the asymptotic probability arguments, the selection
-of cells and the translation to the displayed rows. These steps are
-not kernel-verified. The generator and the human-readable row lists
-make the latter translation available for inspection.
+The Lean theorem \texttt{Erdos52.sum\_product\_of\_theorem\_A}
+has three explicit hypotheses. The first is the upstream statement
+\texttt{TruncatedHeightInequality} from \cite{V}, ported to the local
+toolchain. The other two are open proof obligations.
+
+\begin{itemize}
+\item \texttt{ResolutionInput} requires the geometric construction
+in Appendix~\ref{sec:geometry} on an open subset of the tuple locus,
+including bigness, the height comparison and the local condition
+on boundary hits. The prime ideals, their projection law, realization
+in high rows, degree-one counting and the deduction of G from
+these data and Theorem~A are checked. The generalized Wronskian
+and determinant estimates are checked separately under their local
+hypotheses. Their application on a resolution remains open.
+\item \texttt{PathInput} requires the passage from normalized
+experiments and labeled recovery to the base and cell inequalities,
+the short path bounds, and bounded arbitrarily accurate single-term
+estimates. It includes the long-observation arguments and the
+selection of simultaneous cells. The finite shared-noise identity,
+prefix summation and mixed-layer counting are checked separately.
+\end{itemize}
+
+Lean proves the finite recovery bound of Section~\ref{sec:er} from G
+and its uniform and labeled forms, including the exception cost.
+It also verifies the initial entropy estimates, the four-way split,
+the short recurrences, passage to exact rows by compactness, all
+certificate contradictions and the final reduction to arbitrary
+integer sets. The scope and the dependency checks are given in
+\cite{repo}.

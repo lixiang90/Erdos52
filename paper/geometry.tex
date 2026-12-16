@@ -24,28 +24,46 @@ Suppose G fails for fixed \(b,L\). Take counterexamples of unbounded
 size with minimum height tending to infinity, by discarding bounded
 height points and passing to a diagonal sequence. The condition is
 hereditary. Order each set by increasing height and normalize \(u_0=-1\).
-Enumerate rational polynomial tests in the affine coordinates of
-arbitrary fixed lengths of tuples. Finite Ramsey selection followed
-by diagonal extraction yields lists of increasing lengths on which
-every fixed test has one stable zero or nonzero answer on all
-increasing subtuples of its arity, eventually.
+We use the following selection rule, which also describes the Lean
+construction. Index the rows by \(n\) so that row \(n\) contains at
+least \(n\) points of height greater than \(n\). Use the first \(n\)
+positions of the ordered row. Fix a nonprincipal ultrafilter
+\(\mathcal U\) on the natural numbers. For a tuple test of arity \(l\)
+use the iterated quantifiers
+\[
+  \mathcal U i_1\ \mathcal U i_2\ \cdots\ \mathcal U i_l\
+  \mathcal U n .
+\]
+Each quantifier means that the set of values satisfying the
+remaining predicate belongs to \(\mathcal U\). Positions are numbered
+from zero. The condition \(i_1<\cdots<i_l<n\) holds in these
+quantifiers, so values outside the row can be filled arbitrarily.
+Omitting positions has exactly the effect of deleting the unused
+quantifiers. In particular any increasing projection yields the
+same test law as sampling the shorter tuple directly.
 
-For length \(l\), the eventually vanishing tests form a prime ideal:
-a product of two eventually nonvanishing tests is eventually
-nonvanishing. Let \(V_l\) be the projective closure of the corresponding
-locus, with \(V_0\) a point. Finite generation gives eventual membership
-of all increasing \(l\)-tuples. For any fixed proper rational closed
-subset of \(V_l\), a test vanishing there but nonzero on \(V_l\)
-gives eventual avoidance. Every order-preserving coordinate projection
-onto \(V_j\) is dominant by restriction of the defining ideals.
+The rational polynomials vanishing under these quantifiers form a
+prime ideal \(I_l\), since a finite union belongs to an
+ultrafilter only if one of its members belongs to it. Let \(V_l\) be the
+projective closure of the corresponding affine locus, with \(V_0\)
+a point. Every increasing projection onto \(V_j\) is dominant,
+by contraction of the ideals. Finite generation gives simultaneous
+membership in the zero set of \(I_l\) under the same quantifiers.
+Any polynomial outside \(I_l\) is nonzero there in the ultrafilter
+sense. Thus every nonempty principal open is realized on arbitrarily
+high rows. In addition, for any \(m\), sample \(l+m\) positions and
+impose membership in \(V_{l+1}\) for each extension of the prefix
+by a single further entry. These finitely many conditions can be
+imposed together with any principal open condition on the prefix.
+This gives \(m\) continuations in general position above one prefix.
 
 Write \(d_l=\dim V_l\). Two overlapping windows of length \(l\)
 have \(l-1\) common entries, so transcendence degrees give
 \(d_{l+1}\le2d_l-d_{l-1}\). The nonnegative integer increments become
 constant, say \(p\), after a prefix of length \(t_0\).
 If \(p=0\), the projection \(V_{t_0+1}\to V_{t_0}\) would be finite of
-bounded fiber size over a nonempty open set. The first \(t_0\) entries
-eventually lie there and admit arbitrarily many distinct continuations.
+bounded fiber size over a nonempty open set. This contradicts the
+preceding construction of arbitrarily many continuations.
 Thus \(p>0\).
 
 At the generic point of \(V_{t_0+m}\) let \(K\) be the field generated
@@ -70,14 +88,19 @@ Choose a transcendence basis \(x_1,\ldots,x_p\) of \(P/K\) from
 coordinate ratios, and take the derivations dual to the relative
 \(d\log x_a\). Form rows \((\partial_w u_0,\ldots,\partial_w u_b)\)
 for words \(w\) of derivatives, including the empty word.
-If the space generated through order \(h\) does not grow at order
-\(h+1\), it is stable under every derivation. Differentiating its
-reduced echelon basis gives vectors in the space with zero pivot
-columns, hence zero. The basis then lies in \(K'\), since the
-relative differential in characteristic zero detects every
-transcendental element. Rank below \(b\) would give another relation
-over \(K'\). We may thus select \(b\) independent rows, numbered
-\(0,\ldots,b-1\), with row \(j\) of order at most \(j\).
+Omit one coordinate using the zero-sum equation. Suppose we have
+chosen \(j<b\) independent rows of orders at most \(0,\ldots,j-1\)
+respectively, and all rows through order \(j\) are already in their
+span. Take a nonzero vector annihilating the chosen rows with the
+fewest nonzero entries. Normalize one entry to one. Its derivative
+under any of the chosen derivations still annihilates all the rows,
+by Leibniz and the assumption on their derivatives. The derivative
+has smaller support and is therefore zero. Thus the entries belong
+to \(K'\), since in characteristic zero the relative differential
+detects every transcendental element. The vector annihilates the
+original row as well, contradicting independence over \(K'\).
+We may consequently choose \(b\) independent rows with row \(j\)
+of order at most \(j\). Restore the omitted coordinate.
 Divide each column by its coordinate. The signed maximal minors
 \(c_{ij}\) of the resulting matrix in block \(i\) give a vector
 proportional to \(u^{(i)}\), by the one-dimensional kernel.
@@ -182,8 +205,9 @@ equality of boundary supports spread out over integral models.
 Meeting the boundary requires some primitive coordinate of some
 chosen point to vanish modulo that prime. Truncation counts the prime
 only once. The exceptional image and the complement of the isomorphism
-locus lie in a fixed proper closed subset, so our tuples eventually
-lift to rational points avoiding it.
+locus lie in a fixed proper closed subset. Choose a nonempty principal
+open outside it. The selection rule gives rational tuples there
+on arbitrarily high rows, and they lift outside the exceptional set.
 
 Let \(H_*\) be the smallest height among the \(m\) subsequent points.
 The prefix contributes at most \(t_0H_*\), and the common prime
