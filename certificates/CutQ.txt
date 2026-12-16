@@ -1,0 +1,17 @@
+# CutQ
+Common denominator 48. All rows have sign >= 0. Each clause requires one of its rows. Only hypotheses referenced by the proof are included.
+
+r2   +2*t -3*u
+r9   +2*s -3*u
+r10   -4 -2*gA +2*t +1*u
+r13   +17 -1*q -2*s -8*t
+r27   -2 +1*q
+
+c14 Aweak
+  r14   -1 +4*gA
+  r15   -105 +964*gA -6*q -12*s +32*t
+  r16   -81 +988*gA -6*q -12*s -16*t
+  r17   -15 +440*gA -3*q -6*s -16*t
+  r18   +7 +248*gA -2*q -4*s -16*t
+  r19   +36 +290*gA -3*q -6*s -32*t
+  r20   +123 +388*gA -6*q -12*s -80*t

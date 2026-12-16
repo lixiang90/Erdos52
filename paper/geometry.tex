@@ -1,0 +1,195 @@
+\section{The geometric input}\label{sec:geometry}
+We give the proposed derivation of Hypothesis~\ref{hyp:g} to specify
+exactly which arithmetic input is at issue. We use the following
+specialization of the statement of Theorem~A in \cite{V}.
+
+\begin{hyp}[Truncated Vojta inequality over \(\bbQ\)]\label{hyp:v}
+Let \(W\) be smooth, projective and integral over \(\bbQ\), \(D\) a
+reduced divisor with geometric normal crossings and \(\mathcal A\)
+a big line bundle. For any positive rational \(\epsilon\), outside
+a proper closed subset containing \(D\) one has on rational points
+\[
+ h_{K_W+D}\le N^{(1)}(D)+\epsilon h_{\mathcal A}+O(1).
+\]
+The counting function includes the weight \(\log p\) once if the
+reduction meets the boundary at \(p\), outside finitely many places.
+\end{hyp}
+Only the stated inequality is assumed here. Effectivity and the
+bounded-degree extension are unnecessary. We use standard characteristic
+zero resolution of singularities for a pair, and additivity and
+functoriality of projective heights up to bounded functions.
+
+\subsection{A family of tuples}
+Suppose G fails for fixed \(b,L\). Take counterexamples of unbounded
+size with minimum height tending to infinity, by discarding bounded
+height points and passing to a diagonal sequence. The condition is
+hereditary. Order each set by increasing height and normalize \(u_0=-1\).
+Enumerate rational polynomial tests in the affine coordinates of
+arbitrary fixed lengths of tuples. Finite Ramsey selection followed
+by diagonal extraction yields lists of increasing lengths on which
+every fixed test has one stable zero or nonzero answer on all
+increasing subtuples of its arity, eventually.
+
+For length \(l\), the eventually vanishing tests form a prime ideal:
+a product of two eventually nonvanishing tests is eventually
+nonvanishing. Let \(V_l\) be the projective closure of the corresponding
+locus, with \(V_0\) a point. Finite generation gives eventual membership
+of all increasing \(l\)-tuples. For any fixed proper rational closed
+subset of \(V_l\), a test vanishing there but nonzero on \(V_l\)
+gives eventual avoidance. Every order-preserving coordinate projection
+onto \(V_j\) is dominant by restriction of the defining ideals.
+
+Write \(d_l=\dim V_l\). Two overlapping windows of length \(l\)
+have \(l-1\) common entries, so transcendence degrees give
+\(d_{l+1}\le2d_l-d_{l-1}\). The nonnegative integer increments become
+constant, say \(p\), after a prefix of length \(t_0\).
+If \(p=0\), the projection \(V_{t_0+1}\to V_{t_0}\) would be finite of
+bounded fiber size over a nonempty open set. The first \(t_0\) entries
+eventually lie there and admit arbitrarily many distinct continuations.
+Thus \(p>0\).
+
+At the generic point of \(V_{t_0+m}\) let \(K\) be the field generated
+by the prefix, \(P_i=K(u^{(i)})\) the field of the \(i\)-th subsequent
+block over the prefix, and \(F\) the total field. Each marked extension
+\(P_i/K\) is a copy of one extension \(P/K\), and
+\[
+ \trdeg_K P_i=p,\qquad \trdeg_K F=mp.
+\]
+The \(b+1\) coordinates of one block span a space of dimension \(b\)
+over the relative algebraic closure \(K'\) of \(K\) in \(P\).
+Otherwise multiply all conjugates of an additional linear relation
+over a finite normal extension. This gives a polynomial over \(K\)
+vanishing on every block. In an algebraic closure of \(F\), all
+blocks would then lie in a fixed finite union of proper hyperplanes
+of the sum hyperplane. Taking \(m\) larger than the number of these
+hyperplanes times \(b-1\) contradicts the independence conditions,
+which hold at the generic point by the polynomial tests.
+
+\subsection{Differentiating the blocks}
+Choose a transcendence basis \(x_1,\ldots,x_p\) of \(P/K\) from
+coordinate ratios, and take the derivations dual to the relative
+\(d\log x_a\). Form rows \((\partial_w u_0,\ldots,\partial_w u_b)\)
+for words \(w\) of derivatives, including the empty word.
+If the space generated through order \(h\) does not grow at order
+\(h+1\), it is stable under every derivation. Differentiating its
+reduced echelon basis gives vectors in the space with zero pivot
+columns, hence zero. The basis then lies in \(K'\), since the
+relative differential in characteristic zero detects every
+transcendental element. Rank below \(b\) would give another relation
+over \(K'\). We may thus select \(b\) independent rows, numbered
+\(0,\ldots,b-1\), with row \(j\) of order at most \(j\).
+Divide each column by its coordinate. The signed maximal minors
+\(c_{ij}\) of the resulting matrix in block \(i\) give a vector
+proportional to \(u^{(i)}\), by the one-dimensional kernel.
+
+Resolve \(V_{t_0+m}\) to a smooth projective \(W\), making the
+reduced total inverse image \(D\) of the coordinate boundaries
+a normal crossings divisor. No unrelated exceptional component is
+added to the boundary. Write \(H_i\) for the hyperplane pullback of
+a subsequent block, \(H=\sum H_i\), and \(H_B\) for the sum over
+the prefix. We claim, in additive line bundle notation, that
+\begin{equation}\label{eq:section}
+ M(K_W+D)-H\quad\text{has a nonzero section},\qquad M=(b-1)^2 .
+\end{equation}
+Let \(\beta\) be the wedge of the absolute logarithmic differentials
+of a transcendence basis of \(K/\bbQ\) from prefix coordinate ratios.
+Let \(\theta_i\) similarly use the chosen \(x_a\) in block \(i\),
+again using absolute differentials. The top form
+\(\omega=\beta\wedge\theta_1\wedge\cdots\wedge\theta_m\) is nonzero
+by additivity of transcendence degrees.
+
+\subsection{Orders at a prime divisor}
+At a prime divisor \(E\) of \(W\), let \(v=\ord_E\).
+For \(U=K,P_i\), a nontrivial restriction is \(e_Uv_U\) with
+normalized discrete \(v_U\). It is divisorial. In fact
+\[
+ \trdeg_{\kappa_U}\kappa_F\le\trdeg_U F,\qquad
+ \trdeg_{\bbQ}\kappa_U\le\trdeg_{\bbQ} U-1
+\]
+are both equalities, by adding them and using divisoriality in \(F\).
+The first inequality follows by lifting independent residues and
+reducing a putative relation after dividing by a coefficient of least
+value. The second follows by adjoining a uniformizer to lifts of a
+residue transcendence basis.
+
+For clarity let \(z\) be such lifts and \(\pi_U\) a uniformizer.
+Normalize \(\bbQ[z,\pi_U]\) in the finite extension \(U\) of its
+fraction field and localize at the valuation centre. The prime below
+is \((\pi_U)\). The resulting one-dimensional normal local ring is a
+discrete valuation ring dominated by the given ring, hence equal to
+it. It is essentially smooth in characteristic zero. The ordinary
+differential lattice has basis \(dz,d\pi_U\) by the cotangent sequence
+and Nakayama's lemma. The logarithmic lattice replaces the last
+differential by \(d\log\pi_U\). For trivial restriction use the
+differential vector space of the field and assign order zero to all
+nonzero coefficients.
+
+Use logarithmic lattices throughout if \(E\subset D\) or \(v|_K\)
+is nontrivial, and ordinary ones otherwise. A basis of the prefix
+lattice extends to one in each block. For trivial base restriction,
+extend the residue transcendence basis. For nontrivial restriction
+do the same and use \(d\log\pi_K=e\,d\log\pi_{P_i}+d\log(\text{unit})\),
+whose normal coefficient modulo the maximal ideal is a nonzero
+integer. The chosen lattices pull back integrally to \(F\).
+The complementary block bases need only pull back integrally, even
+if their union is not saturated.
+
+Write \(a_i\) for the order of the determinant of the \(d\log x_a\)
+in the complementary basis modulo the prefix in \(P_i\), with
+\(a_i=0,e_{P_i}=1\) for trivial restriction. This order is nonnegative:
+in the ordinary case coordinate ratios are units, while in the
+logarithmic case every logarithmic differential is integral.
+By the adjugate formula the relative derivations have coefficients
+of pole order at most \(a_i\) in the dual complement.
+Integral logarithmic derivations preserve all fractional ideals.
+Thus a derivative of order \(h\) divided by the original coordinate
+loses at most \(ha_i\) orders in this case. In the ordinary case
+coordinates are units. The first derivative loses at most \(a_i\)
+and each later derivative at most \(a_i+1\). For \(a_i=0\) repeated
+integral derivations preserve integrality. Otherwise the total loss
+for \(h\ge1\) is at most \((2h-1)a_i\).
+Consequently
+\[
+ v(c_{ij})\ge-e_{P_i}a_i\sum_{h=1}^{b-1}(2h-1)=-M e_{P_i}a_i .
+\]
+
+In wedging against \(\beta\) all prefix components vanish, so we can
+extract every block determinant simultaneously. The order of \(\omega\)
+in the chosen top lattice is at least \(\sum_i e_{P_i}a_i\) plus
+the pullback of the order of \(\beta\). The latter is nonnegative.
+If \(E\not\subset D\) but the base restriction is nontrivial, the
+prefix ratios are units. Then \(\beta\) is integral in the ordinary
+base lattice, hence has at least one zero in the logarithmic top
+lattice. This pays for returning to the ordinary lattice in \(F\).
+In all cases \(\ord_{E,K_W+D}(\omega)\ge\sum_i e_{P_i}a_i\).
+Therefore all \(\omega^{\otimes M}\prod_i c_{i,j_i}\) are regular
+at every prime divisor and hence globally by normality. Generically
+they are proportional to the Segre coordinates of the subsequent
+blocks. On each open set where the corresponding coordinate does
+not vanish, divide by it. These sections agree on overlaps and the
+opens cover \(W\), proving \eqref{eq:section}.
+
+\subsection{Applying the truncated inequality once}
+Take \(\mathcal A=2M(K_W+D)-H+H_B\). It is big by
+\eqref{eq:section} since \(H+H_B\) is the birational pullback of
+an ample bundle on the image. Apply Hypothesis~\ref{hyp:v} with
+\(\epsilon=1/(2M)\). Cancelling heights gives
+\[
+                h_H-h_{H_B}\le2M N^{(1)}(D)+O(1).
+\]
+For fixed \(m\), outside finitely many primes the morphisms and
+equality of boundary supports spread out over integral models.
+Meeting the boundary requires some primitive coordinate of some
+chosen point to vanish modulo that prime. Truncation counts the prime
+only once. The exceptional image and the complement of the isomorphism
+locus lie in a fixed proper closed subset, so our tuples eventually
+lift to rational points avoiding it.
+
+Let \(H_*\) be the smallest height among the \(m\) subsequent points.
+The prefix contributes at most \(t_0H_*\), and the common prime
+weight is at most \(L(1+H_*)\). Hence
+\[
+ (m-t_0)H_*\le2ML(1+H_*)+O_{m,t_0}(1).
+\]
+First fix \(m>t_0+2ML\), then let the minimum height tend to infinity.
+This contradiction gives G under Hypothesis~\ref{hyp:v}.

@@ -1,0 +1,239 @@
+\section{Changing the centre and mixing layers}\label{sec:opposite}
+
+\subsection{A second family of edges}
+For each single-term row choose just one integer \(k_0\), equal to
+six in A and seven in B. Among the oriented homogeneous patterns of
+Section~\ref{sec:ramsey} of positive limiting mass maximize
+\begin{equation}\label{eq:max}
+                       M_{k_0}=\sum_{j=1}^{k_0-1}d_j-d_{k_0}.
+\end{equation}
+For fixed mesh take representatives in a finite palette and pass to a
+subsequence on which the probabilities converge. The maximum is over
+that palette, before taking the mesh to zero.
+
+Change the centre to \(D,P\). Independently given the new centre,
+draw complete branches with \(D=V_a X_a,\ Z_a=V_a Y_a\).
+On each branch complete an original group given \(Z_a,P\), with
+the existing edge at position \(J+1\) in the chosen order, leaving
+one successor. The branch marginal is exactly the original one.
+Prescribe the selected indices and order in advance, relabeling if
+the orientation was reversed. The event that every branch has the
+chosen pattern has positive mass by Jensen. Consequently, for each
+\(i<J\) the existing edge may test \(i\) predecessors on that branch.
+It may also form a single record with a successor. This gives the
+original \(E_1\) as well as each \(E_{i+1}\). All selections precede
+fresh noise.
+
+For one comparison we will select a further homogeneous group at
+the new centre using the same Ramsey procedure on sufficiently many
+branches. Its residual informations \(\widetilde d_j\) satisfy
+\begin{equation}\label{eq:opmax}
+ \sum_{j=1}^{k_0-1}\widetilde d_j-\widetilde d_{k_0}\le M_{k_0}.
+\end{equation}
+Indeed, after forgetting all the attached groups this pattern has
+positive mass in the original sampling law by symmetry of the two
+ends of an edge. Both orientations were included in the palette.
+For a different comparison we only impose success on each branch
+and preserve exchangeability. We distinguish these experiments below.
+
+\subsection{One additional branch}
+For the first \(k\) branches take either the raw value \(Q_a=Z_a\),
+or fix an active layer \(i_a\), let \(R^a\) consist of \(P\) and
+\(i_a\) predecessors, and take \(Q_a=Z_a+B_a\) using the original
+conditional noise given \(R^a\). For raw values put \(B_a=0,R^a=P\).
+Use independent fresh randomness on each branch. Always start raw.
+Put
+\[
+ W_j=\sum_{a=1}^jQ_a,\qquad T_j=D+W_j,\qquad J_j=\ii(D;T_j\mid P),
+ \qquad \cQ_j=(Q_1,\ldots,Q_j).
+\]
+Here \(T_j\) denotes a partial sum with the centre, local to this
+section. Write \(S_a=D+Z_a\). For step \(a=j+1\) the loss is
+\[
+ b_j^+=\ii(D;W_j+B_a\mid S_a,R^a).
+\]
+If the step uses layer \(i\), then
+\begin{equation}\label{eq:branch}
+                  F_i\preceq g-J_{j+1}+J_j+b_j^+ .
+\end{equation}
+To verify this before selection, use \eqref{eq:shared} given
+\(R=R^a\). Conditional on \(D,R\), the previous sum, \(Z_a\)
+and \(B_a\) are mutually independent. Absorption after this fixed
+noise, using a still longer observation at the next layer, gives
+\(\ii(Z_a;T_a\mid D,R)\succeq h(Z_a\mid D,R)-E_{i+1}\).
+The other terms obey
+\[
+ \begin{split}
+ \ii(D;T_a\mid R)&\succeq J_a-\ii(D;R\mid P),\quad
+ \ii(D;T_j\mid R)\preceq J_j,\\
+ h(Z_a\mid D,R)&=h(Z_a\mid R)-g+\ii(D;R\mid P).
+ \end{split}
+\]
+The two record terms cancel. On the left of \eqref{eq:shared} we
+have \(h(Z_a\mid R)-E_i-\eta_i\). Use \eqref{eq:req} to conclude.
+For a raw step the same identity, with the exact residual length
+instead of a next observation, gives
+\begin{equation}\label{eq:rawstep}
+ \Bstar\preceq h(Z_a\mid W_a,D,P)-J_a+J_j+b_j^+ ,
+\end{equation}
+since \(h(Z_a\mid S_a,P)\ge\Bstar+g\).
+These steps need no common choice of the earlier layers.
+
+\subsection{A prefix of raw products}
+Set \(K=T+t-\lambda-\gh\) and
+\(\chi_l=\pp{lE_1-K}\) for \(l>0\), \(\chi_0=0\).
+If the first \(l+1\) observations are raw, then
+\begin{equation}\label{eq:raw}
+ \sum_{j=1}^l h(Z_{j+1}\mid W_{j+1},D,P)\preceq\chi_l .
+\end{equation}
+Given \(C=(D,P)\), the raw products are independent in the original
+law. For any subset of the terms in \(W_{j+1}\), adjoin auxiliary
+observations \(Q'_a=Z_a+B'_a\) from \(Z_a\mid C\).
+The extra normalized information on the full vector, given its sum
+and \(C\), vanishes if the lengths are increased successively.
+Indeed, fix earlier observations first. Conditional on those and \(C\),
+the next input retains its kernel and is independent of the sum
+of the other inputs. Apply \eqref{eq:absorb} and the chain rule.
+Thus the conclusion concerns all these observations jointly.
+
+Give the first \(j\) auxiliary observations. The residual length of
+\(W_j\) is at most \(jE_1\). By \eqref{eq:price} with a fresh product
+\(W_0^\times\), the length of the next term given its multiplicative
+observation and \(C\) is at least
+\[
+ N+T-y_{j+1}-g-(N-t)\ge K
+\]
+by \eqref{eq:slack}. The same holds given the preceding data.
+Apply \eqref{eq:addswitch} with input \(W_j\) and increment \(Z_{j+1}\).
+Given \(W_{j+1}\) they determine one another. Alternatively give the
+last term's own auxiliary observation. The two bounds give
+\[
+ h(Z_{j+1}\mid W_{j+1},C)
+ \preceq\min(E_1,\pp{jE_1-K})
+ =\pp{jE_1-K}-\pp{(j-1)E_1-K}.
+\]
+They use only the original \(E_1\), by the successor retained above.
+Summing gives \eqref{eq:raw}. The scalar telescoping identity,
+including the case of negative \(K\), is
+\texttt{Erdos52.raw\_prefix} in Lean.
+
+\subsection{Comparisons with a homogeneous opposite group}
+Assume \((k-1)g<1\) and take \(k+1\) edges from the further
+homogeneous group. Use edge \(k+1\) for testing. Put
+\(C_j=(Z_1,\ldots,Z_j)\). Since previous branches use \(D\) only
+through \(C_j,P\) once their raw endpoints are given, we have
+\begin{equation}\label{eq:prefixd}
+ b_j^+\preceq\ii(D;C_j\mid S_{j+1},P)
+             \preceq \widetilde d_j+\tau,\qquad 1\le j<k .
+\end{equation}
+In the first step remove the fresh noise and the new records using
+conditional independence given \(D,P\). For the second step, giving
+\(C_j\) leaves \(f-\widetilde d_j\ge1-jg>0\) given the scale and
+the sum, and it does not change \(r\). Subtract \eqref{eq:reverse}
+from \(h(D\mid S_{j+1},P)=f+r+\tau\).
+
+The initial entropy is at least \(\Bstar+g+\tau\). For the final
+entropy use \eqref{eq:last} with labels \(P\), state \(M=W_k\) and
+the extra test edge. Before selection, \(C_k\) and the test edge are
+independent given \(D,P\), and given \(C_k,P\) the sum \(M\) needs
+no other access to either. Therefore
+\[
+ r_M\le kg,\qquad
+ e\le\cI_F(U;C_k\mid V,P)\le kg-\widetilde d_k .
+\]
+This bounds the final entropy by \(N-\Astar-\lambda+2kg-\widetilde d_k\).
+No bound \(\widetilde d_k<1\) is needed. We can alternatively charge
+each layer \(i\) branch in \(r_M\) at \((p_i-H)/2\) by giving its
+records and observation, using \(a_i+q_i\le(p_i-H)/2\). Keep the
+original bound for \(e\).
+
+For \(k=k_0\) define
+\begin{equation}\label{eq:tree}
+ F^{\rm opp}=g+
+ \frac{\Ustar-g+2kg+M_k+2(k-2)(\gh-g)}{k-1}.
+\end{equation}
+Use \(l+1\) raw values, followed by \(k-1-l\) copies of a fixed active
+layer \(i\), \(0\le l<k-1\). Sum \eqref{eq:branch} and
+\eqref{eq:rawstep}, using \eqref{eq:raw}, \eqref{eq:opmax} and
+\eqref{eq:prefixd}. The \(J_j\) telescope, leaving the final entropy
+minus the initial one. Of \(k-1\) copies of \(\tau\) one cancels
+and the remainder use \eqref{eq:slack}. With the two bounds on
+\(r_M\) this gives
+\begin{equation}\label{eq:rawfee}
+ F_i\le
+ \frac{(k-1)F^{\rm opp}-l(\Bstar+g)+\chi_l}{k-1-l}
+        +\min\{0,(p_i-H)/2-g\}.
+\end{equation}
+For any other fixed \(k\) within the group's length we may take only
+raw values. By monotonicity of \(\widetilde d_j\) its corresponding
+difference in \eqref{eq:opmax} is at most \(\binom{k-1}{2}g\).
+The resulting bound is
+\begin{equation}\label{eq:allraw}
+ 0\le\Ustar-g+2kg+\binom{k-1}{2}g+
+        2(k-2)(\gh-g)-(k-1)\Bstar+\chi_{k-1}.
+\end{equation}
+This uses no second maximization.
+
+\subsection{Independent choices of layers}\label{sec:mix}
+Return to independent branches at \(D,P\), selecting only success
+of the original pattern on each branch. This event is invariant under
+permuting the branches. In this experiment let
+\[
+ \theta_i=\min\{q_i+l_i,(p_i-H)/2,g\},\qquad
+ \Psi_j=\max_{i<J,\ ig<1}\{F_i-2g-(j+1)\theta_i\}.
+\]
+\begin{prop}\label{prop:mix}
+For integers \(l\ge0,\ m\ge2,\ k=l+1+m\) with \((k-1)g<1\),
+\begin{equation}\label{eq:mixed}
+ \boxed{\displaystyle
+ \Psi_1+\sum_{j=1}^{m-1}\Psi_j
+ \le \Ustar+\left(ml+\frac{(l+1)(l+2)}2-1\right)g-l\Bstar+\chi_l .}
+\end{equation}
+\end{prop}
+\begin{proof}
+Start with \(r_0=l+1\) raw branches, then choose a layer \(i_a\)
+independently of the other choices on each of the \(m\) remaining
+branches. Reserve one more branch for the final test. Put \(w_a'=g\)
+for raw values and \(w_a'=\theta_{i_a}\) otherwise.
+By giving the records or the raw endpoint and using \eqref{eq:local},
+\[
+ \ii(D;\cQ_j\mid P)\preceq\sum_{a\le j}w_a',\qquad
+ b_j^+\preceq\ii(D;\cQ_j\mid S_{j+1},P)\preceq\sum_{a\le j}w_a'.
+\]
+These bounds follow by expanding before selection, with independence
+of branches given \(D,P\).
+
+Let \(V,U,S\) refer to the test branch and put
+\(\delta_j=\cI_F(D;\cQ_j\mid V,U,P)\). The prefix through \(k-1\)
+does not use either of the last two branches. The event is symmetric
+under interchanging them, so for the last loss we may replace
+\(S_k\) by \(S\). Since even the actual conditional information
+density about \(D\) given \(V,U,P\) is bounded above by
+\((k-1)g<1\), the residual length of the summand stays positive.
+Apply \eqref{eq:reverse} on the test branch to get
+\[
+ \overline{b_{k-1}^+}\le\tau+\delta_{k-1}\le\tau+\delta_k .
+\]
+For the terminal calculation use the observation vector in place of
+the raw vector in \eqref{eq:last}. This gives
+\(r_M\le\sum w_a'\) and \(e\le\sum w_a'-\delta_k\).
+Thus the final entropy is at most
+\(N-\Astar-\lambda+2\sum w_a'-\delta_k\).
+The initial entropy retains \(+\tau\). Both terms in the last loss
+therefore cancel.
+
+Adding \eqref{eq:branch} and \eqref{eq:rawstep} and using
+\eqref{eq:raw} gives
+\begin{equation}\label{eq:beforecount}
+ \sum_{a=r_0+1}^k F_{i_a}\le
+ \Ustar-g-l\Bstar+mg+\chi_l+2\sum_{a=1}^k w_a'
+                   +\sum_{j=1}^{k-2}\sum_{a=1}^j w_a'.
+\end{equation}
+The double sum charges raw terms \(r_0(r_0+1)/2+(m-2)r_0\) times.
+Together the last two sums charge noisy terms with successive weights
+\(m,m-1,\ldots,2,2\), including \(2,2\) when \(m=2\).
+Subtract \(2g\) per noisy term, move its weighted cost to the left,
+and choose a maximizing layer separately in every position.
+This proves \eqref{eq:mixed}. The counting step is formalized as
+\texttt{Erdos52.mixed\_layers}.
+\end{proof}

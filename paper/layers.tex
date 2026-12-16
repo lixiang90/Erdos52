@@ -1,0 +1,130 @@
+\section{Constraints across observation layers}\label{sec:layers}
+For A and B put
+\[
+ H=2\lambda-T-\Delta,\qquad
+ \Bstar=1+2\lambda-T,\qquad \Cstar=1+\lambda+t-g,\qquad
+ \Ustar=z-1-3\lambda+T-\sigma .
+\]
+Here \(H\) without arguments denotes a scalar. In the selected pattern
+the following inequalities hold:
+\begin{equation}\label{eq:local}
+\begin{aligned}
+ &d_0=l_0=0,\quad E_i,d_i,l_i,q_i,p_i\ge0,\quad
+ d_i+l_i\le w_i\le ig,\\
+ &a_i\le l_i,\quad 0\le a_i+q_i\le g,\quad
+ q_i+l_i\le p_i\le T-\lambda,\\
+ &E_i+p_i\ge T-\lambda-\gh+g,\quad
+ p_i\ge3\lambda-2T+3q_i,\quad p_i\ge H+2(q_i+a_i).
+\end{aligned}
+\end{equation}
+Both \(l_i,d_i\) are nondecreasing and \(d_i\) has nonincreasing
+increments. Indeed the old records are conditionally independent
+given \(Z,P\), also after giving the separate test variables \(V,U\).
+An added record's contribution to \(d_i\) is its conditional code
+length given the earlier records and \(V,U,P\), less its length
+given \(Z,P\). The first only decreases on adding a record.
+Compare subtuples using the same last test edge. The chain rule gives
+\(w_i=d_i+l_i+\ii(U;R_i\mid V,P)\). Given \(V,P\) the fresh \(X\)
+is independent of everything used to construct \(R_i,Q_i\).
+Thus data processing gives the first two lines, using also that the
+observations depend on the test edge only through \(Z,P\).
+The identity \(h(Y\mid V,R_i,Q_i)=E_i+y-T+p_i\) and
+\eqref{eq:slack} give the first inequality in the last line.
+The new hidden prior given \(R_i,Q_i\) has code length \(T-p_i\) and
+posterior \(b-p_i+q_i+a_i\) after \(D\). Apply \eqref{eq:double}
+and \eqref{eq:prior}. If \(T-p_i>2\) only row A is possible,
+and \(q_i+a_i\le p_i<T-2,\ H\le2-T\) directly imply the last bound.
+
+\subsection{Transferring one observation}
+For \(i\le j\), let \(c_{ij}=(j-i)(g-q_i)\). Then
+\begin{equation}\label{eq:transfer}
+ E_j\ge E_i-c_{ij},\qquad E_j+p_j\ge E_i+p_i-c_{ij},\qquad
+ p_j\le p_i+c_{ij}.
+\end{equation}
+Use the same later test edge. Keep \(Q_i\) and reveal \(R_j\). By
+conditional independence the additional information about \(Z\)
+is at most
+\[
+ \sum_{a=i+1}^j\big(\ii(Z;D_a\mid R_i)-\ii(Q_i;D_a\mid R_i)\big)
+ \le c_{ij}.
+\]
+The same bound applies given the test scale, and to the gain about
+that scale. For \(j>i\), fix \(B_i\) first. Given \(R_j\), it is
+independent of \(Z\), so a sufficiently long \(Q_j\) adds negligible
+information after \(Q_i,R_j\) by \eqref{eq:absorb}. This also holds
+with \(V\) given. Now drop \(Q_i\) and use the identity for
+\(h(Y\mid V,R_i,Q_i)\). This proves all three comparisons.
+
+Two further bounds are
+\begin{align}
+ \min\{\lambda,E_i-c_{ij}\}+p_j+d_i+l_i
+    &\le\lambda-H+ig,\label{eq:keep}\\
+ E_i+p_i+d_i+l_i&\le z-\sigma-\lambda+2ig.\label{eq:cap}
+\end{align}
+For the first take the state \(B_i/V\) with labels \(V,R_i\) in
+\eqref{eq:visible}, and add \(R_j\) only to the second endpoint.
+All information means can be calculated on a pre-noise restriction.
+The first endpoint costs at most the mean of \(w_i-d_i-l_i\).
+Indeed \(B_i\) is fresh given \(R_i\), and after \(U\) the observation
+\(A_Y\) gives negligible extra information by \eqref{eq:absorb}.
+Use independence of \(U\) from \(V,P\) in the original law.
+Expanding the second endpoint through \(Y\) gives
+\[
+ \cI_F(Y;A_Y\mid V,Q_i,R_j)\le\Delta+ig-d_i-l_i .
+\]
+With \(E'=h(Z\mid Q_i,R_j)\), \(p'=\ii(V;Q_i,R_j\mid P)\),
+reciprocal switching and the chain rule give, respectively,
+\[
+ h(Y\mid V,Q_i,R_j,A_Y)\preceq\pp{E'-y},\qquad
+ h(Y\mid V,Q_i,R_j)=E'+y-T+p'.
+\]
+Subtract, using \(E'\ge E_i-c_{ij},\ p'\ge p_j\) in the limit.
+This proves \eqref{eq:keep}.
+
+For \(j=i\) also switch with scale \(V\), input \(Y\), offset \(B_i\)
+and labels \(R_i,A_Y\). This gives
+\[
+ h(Y\mid V,Q_i,R_i,A_Y)\preceq N-a-T+w_i,
+\]
+because \(h(V\mid Y,R_i,A_Y)\succeq T-w_i\), and
+\(N-a\ge1+t>T\). In the preceding upper bound for the mutual
+information retain \(a-\Astar\) in place of \(\Delta\). Subtraction
+gives \eqref{eq:cap}. The orders of the two long observations
+are compatible. Under a positive-mass event \(F\), extending \(Q_i\)
+from length \(h\) to \(h+d\) changes
+\(I_F(Y;A_Y\mid V,R_i,Q_i)\) by at most
+\[
+ \Pr(F)^{-1}\{I(Z;Q_{i,h}\mid R_i)-I(Z;Q_{i,h+d}\mid R_i)\}.
+\]
+This follows by coupling with extra summands and adding \(V,\ind_F\)
+to the input \(Z\) in the conditional information of the shorter
+observation given the longer one. Given \(Z,R_i\) the noise ignores
+both labels. After normalization this bound tends to zero uniformly
+in the extension, after the fixed-length limits.
+
+\subsection{Using the orientation}
+If \(d_i<1\), then
+\begin{equation}\label{eq:direction}
+ ig-d_i\le2(\gh-g)+\frac i2(g-d_1-2H)
+       +\frac12\sum_{j=0}^{i-1}\pp{T-1-\lambda+d_j-g}.
+\end{equation}
+For \(0\le j<i\) take the scale on edge \(a=j+1\), the sum on
+edge \(b'=j+2\), and \(C=(D_1,\ldots,D_j)\). Write
+\(p'=\ii(V_a;S_{b'},C\mid P)\) and \(q'=\ii(D_a;S_{b'},C\mid P)\).
+The fresh \(X_a\) remains independent of the new prior, so the
+argument for \eqref{eq:local} gives \(p'\ge H+2q'\), including the
+case \(T-p'>2\). Use \eqref{eq:visible} for \(Y_a\) with state
+\(D_{b'}/V_a\), labels \(V_a,P\), and add \(C\) to the second endpoint
+only. The first costs at most \(g-d_1^{\rm rev}\le g-d_1\) by
+absorption after \(U_a\). As in \eqref{eq:keep}, putting
+\(E'=h(Z\mid S_{b'},C,P)\) gives
+\[
+ g-d_1\ge H+p'-\pp{\lambda-E'} .
+\]
+On edge \(b'\) the residual summand length is \(f-d_j>0\).
+By \eqref{eq:reverse}, \(E'\ge1+2\lambda-T+g-d_j\).
+Also \(\xi_{j+1}-\xi_j=g-q'\) by the conditional independence
+of record \(D_a\) given \(Z,P\). Finally
+\(\xi_i-d_i=\ii(V;R_i\mid S,P)\le\tau\) by \eqref{eq:reverse}
+since \(f-d_i>0\) and \(r_{R_i}=r\). Sum the bounds for \(q'\) and
+charge this last difference once, giving \eqref{eq:direction}.

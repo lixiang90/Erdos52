@@ -1,0 +1,158 @@
+\section{A reversible chain and four choices of edge}\label{sec:cells}
+
+\subsection{Conditioning a hidden prior}
+Let \(Y\) be a fresh single for a hidden prior \((V,P)\).
+Suppose \(L\) is generated from \(Z=VY,P\) by an arbitrary kernel
+without further access to \(V,Y\). Then
+\begin{equation}\label{eq:record}
+ \begin{split}
+ \ii(Z;L\mid P)\succeq{}&
+ \min\{h(Z\mid Z+L,P),y\}+y-T-\Delta\\
+ &+\ii(V;Z+L\mid P)+\ii(V;L\mid P).
+ \end{split}
+\end{equation}
+Indeed take \(M=L/V,C=(V,P)\) in \eqref{eq:visible2}.
+The last term there is at most the selected mean of
+\(\ii(Z;L\mid P)-\ii(V;L\mid P)\). Write \(e=h(Z\mid Z+L,P)\).
+By the chain rule and \eqref{eq:switch} with reciprocal scale and
+offset \(K\),
+\[
+ h(Y\mid V,Z+L,P)=e+y-T+\ii(V;Z+L\mid P),\quad
+ h(Y\mid V,Z+L,P,A_Y)\preceq\pp{e-y}.
+\]
+Subtract, use \(a-\Astar\le\Delta\), and test on any strict violation.
+
+We claim that for every such prior on the part \(T\le2\),
+\begin{equation}\label{eq:prior}
+                         2y\preceq T+\Delta .
+\end{equation}
+Suppose a support point \((T_0,\lambda)\) violated this. Then
+\(1+\lambda\ge T_0\). Draw two independent endpoints given \(V,P\).
+With positive probability both posteriors are near \(\lambda\) and
+\(T\) near \(T_0\). Further restrict \(g\) to a narrow interval.
+The resulting good-edge event is symmetric.
+
+Use the stationary reversible Markov chain on \((P,Z_j)\) that keeps
+\(P\) fixed, draws \(V_{j+1},Y_{j+1}\) given \(P,Z_j\), then takes a
+fresh \(X_{j+1}\) and puts \(Z_{j+1}=V_{j+1}X_{j+1}\).
+Every fixed number of consecutive good edges has positive probability.
+Indeed the transition restricted to good edges without renormalizing
+is self-adjoint on the stationary law. Its probabilities \(p_j\)
+satisfy \(p_{2j}=\|K^j1\|_2^2\ge p_j^2\). Use powers of two and take
+prefixes. All density inequalities are first obtained on the original
+chain.
+
+Write \(S_j=\sum_{a=0}^j Z_a\),
+\(c_j=\ii(Z_{j-1};Z_j\mid P)\) for \(j\ge1\), and \(c_0=0\).
+Giving the history through \(Z_{j-2}\) costs at most \(c_{j-1}\)
+by the Markov property. By \eqref{eq:reverse}, up to cell errors,
+\[
+ h(Z_j\mid S_j,P)\succeq1+2\lambda-T_0+c_j-c_{j-1}\succeq\lambda.
+\]
+Here consecutive \(c_j\)'s are in the same interval. Use
+\eqref{eq:record} with \(L=S_{j-1}\) and the scale of the
+\emph{next} edge. Conditional independence now holds. For
+\(I_j=\ii(Z_j;S_{j-1}\mid P)\) we obtain
+\[
+ I_j\succeq 2\lambda-T_0-\Delta+\ii(V_{j+1};S_j\mid P)
+       \succeq 2\lambda-T_0-\Delta+I_{j+1}.
+\]
+A sufficiently narrow cell leaves a strict gain at each step.
+A sufficiently long fixed chain contradicts \(I_1\preceq T_0\)
+and \(I_j\succeq0\). This proves \eqref{eq:prior}.
+
+\subsection{The four rows}\label{sec:rows}
+Let \(u\) be the minimum of the limiting support of \(R_{12}\).
+When \(s<2\), let \(v\) be the minimum second coordinate in the joint
+support of \((\min(2,T_2),R_{22})\) above the first coordinate \(s\).
+Compactness gives \(R_{22}\ge v-o(1)\) as \(T_2\) approaches \(s\)
+in that support. The following constraints use only the preceding
+bounds:
+\begin{equation}\label{eq:base}
+\begin{gathered}
+ 0\le s,q\le2,\quad 0\le3u\le2t,\quad s\ge3u/2,\quad t+\Delta\ge2,\\
+ s<2\quad\Longrightarrow\quad
+ 0\le3v\le2s,\qquad s+\Delta\ge2u .
+\end{gathered}
+\end{equation}
+Indeed exchange the factors of \(R_{12}\), use \eqref{eq:label},
+and apply \eqref{eq:double} on each side. Initially this gives
+\(s\ge\min(2,3u/2)\). If \(u\ge4/3\) then \(t\ge2\) and \(s=2\),
+contradicting \(N\ge1+3t+s/2+q/4\) since \(N<8\).
+The prior bound gives the two inequalities with \(\Delta\), the
+first being automatic if \(t\ge2\).
+
+Set \(V=Y_i,P=VW\), and use independent \(j\)-term blocks on the
+edge \eqref{eq:edge}. In each row select a positive-mass symmetric
+cell with the values in Table~\ref{tab:cells}, to arbitrarily small
+tolerance. Refine by a cell for the actual \(g\). Here
+\(y,b\ge\lambda\) and \(0\le g\le\gh\).
+\begin{table}[ht]
+\centering
+\caption{Choices of the scale and the summands.}\label{tab:cells}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+Row & \((i,j)\) & \(T\) & \(\lambda\) & \(\gh\) & Selection\\\midrule
+A & \((1,1)\) & \(t\)& \(1\)& \(t+u/2-2\)& \(G\) near \(u\)\\
+B & \((2,1)\) & \(s\)& \(u\)& \(s+v/2-2u\)& \(T_2,G\) near \(s,v\)\\
+X & \((1,2)\) & \(t\)& \(u\)& \(t+q/3-2u\)& \(T_4(U)\) near \(q\)\\
+Y & \((2,2)\) & \(s\)& \(v\)& \(s+q/3-2v\)& \(T_2,T_4(U)\) near \(s,q\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For A and B, \(G\) agrees with \(R_{i,2}\) by \eqref{eq:label}.
+Hence \(r\le G/2\) yields the stated cap and
+\begin{equation}\label{eq:slack}
+ 0\le\tau\le2(\gh-g),\qquad
+ (y-\lambda)+(b-\lambda)+\tau/2=\gh-g .
+\end{equation}
+In X and Y, \(T_4(U)\) uses a separate independent product label on
+\(U\). Its selection is independent of the one on \(V\). Exchange the
+factors of \(VU\), drop the old label and insert the new one using
+\eqref{eq:label}, then apply \eqref{eq:double} on the four-term side.
+Thus \(2r\le G\le2q/3\). We use B and Y only if \(s<2\), X and Y
+only if \(q<2\), and omit X when \(t\ge2\). In this last case
+\(\sigma<1/2\), so \(s<1,\ q<2\). The four cells need only
+share the global parameters.
+
+\subsection{Simultaneous selection}\label{sec:ramsey}
+Fix a row. Given \(Z,P\), draw independent complete edges from the
+original conditional law. A fixed number of good edges occurs with
+positive probability by Jensen applied to the conditional success
+probability. A positive-mass event containing an existing good edge
+can be extended by any fixed number more. Its mass at centres where
+the success probability is below \(\eta\) is at most \(\eta\).
+
+Write \(R_i=(P,D_1,\ldots,D_i)\) for \(i\) records. A later edge
+supplies \(D,V,U,S,X,Y\) for testing. For the observation
+\(Q_i=Z+B_i\), generate \(B_i\) as a fresh long sum from the law
+of \(Z\mid R_i\). Define
+\begin{equation}\label{eq:coords}
+\begin{aligned}
+ E_i&=h(Z\mid R_i,Q_i),& q_i&=\ii(D;Q_i\mid R_i),\\
+ p_i&=\ii(V;R_i,Q_i\mid P),& l_i&=\ii(V;R_i\mid P),\\
+ d_i&=\ii(Z;R_i\mid V,U,P),& a_i&=\ii(D;R_i\mid P),\\
+ w_i&=\ii(Z;R_i\mid P),& \xi_i&=\ii(Z;R_i\mid S,P).
+\end{aligned}
+\end{equation}
+Use the pre-noise means in \eqref{eq:means} for the first three
+quantities. In particular \(E_i\) is defined even without a test edge.
+
+For fixed mesh, color each ordered subtuple by the cells of these
+quantities, using its last edge for testing and the preceding edges
+as records. Include the reverse order colors, the one-edge quantities
+and the centre-only quantities in the same finite list. The support
+tail bound allows a finite palette outside negligible probability.
+Use finite Ramsey successively for all required arities, starting
+with a sufficiently large fixed number of draws. We obtain a group
+of \(J+2\) good edges, with homogeneous colors for all subtuples
+of sizes up to \(J+1\). Some fixed indices and pattern have positive
+mass, since the number of choices is finite. In particular an earlier
+tuple can always be tested using a later edge. For the one-term
+rows orient the whole group so \(d_1\le d_1^{\rm rev}\), the residual
+information with the pair reversed. A further extremal choice among
+such patterns will be made in Section~\ref{sec:opposite}. Every
+inequality in the next two sections holds for every such pattern.
+Passing to limiting colors as the mesh shrinks lets us write ordinary
+scalar inequalities.

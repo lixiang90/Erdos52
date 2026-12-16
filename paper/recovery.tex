@@ -1,0 +1,107 @@
+\section{From common primes to entropy recovery}\label{sec:er}
+Throughout, \(H,I\) denote Shannon entropy and mutual information, using
+natural logarithms. A zero sum is \emph{nondegenerate} if it has no
+nonempty proper zero subsum. Products of vectors are coordinatewise.
+
+\begin{lem}[Recovery]\label{lem:er}
+Assume G. Let \(F,G_0\) be independent random vectors in
+\((\bbQ^\times)^b\) with support sizes at most \(n^C\). Suppose
+\((-1,F_1,\ldots,F_b)\) is always a nondegenerate zero sum. Then
+\[
+ H(FG_0)\ge H(F)+H(G_0)-o(\log n)
+\]
+uniformly for fixed \(b,C\).
+\end{lem}
+\begin{proof}
+Fix \(0<\theta<1\) and maximize
+\(\Phi=\theta(H(F)+H(G_0))-H(FG_0)\) over pairs of independent
+restrictions of the original distributions to positive-mass subsets.
+At a maximum, every group homomorphism into \(\bbZ\), applied to the
+two vectors to yield \(A,B\), satisfies
+\begin{equation}\label{eq:query}
+ H(A+B)\le\theta(H(A)+H(B)).
+\end{equation}
+Indeed, \(A+B\) is a function of the output. Subtract its entropy,
+condition on \(A,B\) separately, and bound the remaining conditional
+objectives by the maximum.
+
+If \(A\) is nonconstant, no atom of \(A\) can have probability
+\(1-\alpha\) or more, for a sufficiently small \(\alpha=\alpha(\theta)>0\).
+Here are the details. Suppose \(u\le\alpha\) is the probability that
+\(A\) misses its mode. If \(B\) has no atom larger than
+\(1-\sqrt\alpha\), then \(H(B)\ge\sqrt\alpha\). Given \(A+B\), send
+the indicator of a miss and send \(B\) only on a miss, at cost
+\(h_2(u)+uH(B)\), with \(h_2\) the binary entropy. Otherwise write
+\(v\le\sqrt\alpha\) for the miss probability of \(B\). Indicate a
+simultaneous miss and send \(A\) in that case. In the remaining case
+the sum detects a single miss and one bit tells which variable missed.
+This costs at most
+\[
+ h_2(uv)+(u+v)\log 2+uvH(A\mid A\text{ misses}).
+\]
+Both costs are \(o_{\alpha\to0}(H(A)+H(B))\), by
+\(h_2(uv)\ll\sqrt{uv}\), \(H(A)+H(B)\ge(u+v)\log(1/\sqrt\alpha)\)
+in the second case, and independence. This contradicts \eqref{eq:query}.
+
+Consider any active relation among at least three terms, with known
+nonzero rational coefficients, normalized by its first term. The terms
+at this stage are original coordinates times known constants, including
+the original constant coordinate. Valuations of their ratios are
+homomorphisms of \(F\) plus constants. If a prime occurs in the primitive
+coordinates of some normalized point, a ratio has nonzero valuation
+there. The preceding claim shows that this prime occurs with probability
+at least \(\alpha\), including the case of a constant nonzero valuation.
+For the union \(J\) of such primes we have
+\(\bbE\wt(T(u))\ge\alpha\wt(J)\).
+On a set of probability at least \(\alpha/2\), the weight is at least
+\(\alpha\wt(J)/2\). Since \(\wt(T(u))\le(b+1)h_{\rm pr}(u)\),
+G applies to every subset in general position there, also when
+\(J\) is empty.
+
+Take a maximal subset in general position. Its size is bounded, so
+the points are covered by boundedly many proper linear subspaces of
+the sum hyperplane. Indeed each further point lies in the span of
+fewer than the vector-space dimension of that hyperplane many chosen
+points, and one can also use their individual spans. On a positive
+fraction we have a fixed extra rational relation. Subtract a multiple
+of the sum relation to cancel a coordinate. Choose a minimal vanishing
+subblock for the new coefficients and restrict to a fixed such choice.
+This gives a nondegenerate relation on a proper block of at least two
+terms. Solve for its ratios first and compress it in the original
+relation. Its original sum is nonzero by nondegeneracy. It becomes a
+known nonzero multiple of a representative term, and the shorter
+relation is again nondegenerate. A two-term relation fixes its ratio
+directly.
+
+For precision about the cost, a restriction \(J'\) of the first vector
+of probability \(p\ge\gamma(b,\theta)>0\) at a maximum satisfies
+\[
+ \Phi\le\theta\log2+p\Phi_{J'}+(1-p)\Phi_{(J')^c}.
+\]
+Thus \(\Phi_{J'}\ge\Phi-\theta\log(2)/\gamma\). Maximize again after
+each restriction, always on the full vectors. Previously fixed ratios
+remain fixed. A split of a relation of length \(d\) gives lengths
+\(e,d-e+1\), with \(2\le e<d\), so the number of restrictions is bounded
+in terms of \(b\). Finally the first vector is fixed and \(\Phi\le0\).
+The original objective is \(O_{b,\theta}(1)\). Let \(n\) tend to
+infinity and then let \(\theta\) tend to one.
+\end{proof}
+
+\paragraph{Working form.}
+Let a label \(C\) specify the nonzero sum and nonzero coefficients of
+a fixed number of nonzero rational terms \(T_i\). Assume the equation,
+including the negative of the sum, is nondegenerate with probability
+\(1-o(1)\). For fixed polynomial support bounds, independent fresh
+multipliers \(K_i\) give
+\begin{equation}\label{eq:er}
+ H((T_i)_i\mid C)\le\sum_i I(T_i;T_iK_i\mid C_i)+o(\ell)
+\end{equation}
+where each \(C_i\) can be any part of \(C\).
+Normalize by the sum and apply Lemma~\ref{lem:er} conditionally.
+The noise entropy adds, and the output entropy is bounded by the sum
+of the marginal output entropies with fewer labels. The exceptional
+event costs \(o(\ell)\) by revealing its indicator and then the terms
+on that event. More generally an exceptional probability \(\delta\)
+costs \(O(\delta\log|\supp (T_i)_i|+1)\). In applications with long
+noise, first fix its length. The support bound for the exceptional
+terms themselves is independent of the lengths of auxiliary labels.

@@ -1,0 +1,220 @@
+\section{Adding observations from one layer}\label{sec:terminal}
+
+\subsection{The required increment}
+Use \(R=R_i,\ Q=Q_i\) and write
+\(\eta_i=\ii(Z;Q\mid S,R)\). For a single-term row call step \(i\)
+active when \(ig<1\). Then \(f-d_i>0\), so \eqref{eq:reverse} gives
+\(h(Z\mid S,R)\succeq f+r-d_i\). By \eqref{eq:addswitch} with
+labels \(Q,R\), and the price \eqref{eq:price},
+\[
+ h(Z\mid S,Q,R)\preceq
+ \pp{E_i-(T+t-b-g)} .
+\]
+Indeed \(h(D\mid Z,Q,R)=h(X)+T-b-g\), and the fresh product can
+cost at most \(h(X)-t\). Subtract to obtain
+\[
+ E_i+\eta_i\succeq f+y+g-d_i+\min(E_i+b-T,t-g).
+\]
+We also have
+\(\eta_i\succeq\ii(Y;Q\mid V,U,R)\). Use \eqref{eq:switch} with
+input \(Y\), scale \(V\), offset \(B_i\) and labels \(U,R\).
+Since \(h(Y\mid U,R)\preceq f\) and
+\(h(V\mid Y,U,R)\succeq T-w_i\), this yields
+\(\eta_i\succeq f-d_i-\pp{f-T+ig}\).
+In particular the conditional dependence of \(Y,V\) after giving
+the records has been retained. Define
+\begin{equation}\label{eq:req}
+ \begin{split}
+ L_i&=\max\{\min(E_i+\Bstar,\Cstar)+g,\ E_i+\min(1,T-ig)\},\\
+ F_i&=L_i-d_i-E_{i+1}.
+ \end{split}
+\end{equation}
+Thus \(E_i+\eta_i\succeq L_i-d_i\). The bounds to follow are
+upper bounds on this same \(F_i\).
+
+\subsection{A common noise in two sums}
+Given \(D,R\), let \(Z,B,W'\) be mutually independent. Set
+\[
+ S=D+Z,\quad Q=Z+B,\quad M=W'+B,\quad L=D+W',\quad T'=L+Q=S+M.
+\]
+In this paragraph suppress the common conditioning on \(R\).
+The following identity also holds with information densities:
+\begin{equation}\label{eq:shared}
+\begin{aligned}
+ I(Q;S)={}&I(Z;T'\mid D)+I(D;T')-I(D;L)-I(D;M\mid S)\\
+           &+I(Q;L)+I(Q;S\mid T')+I(D;M\mid Q,S).
+\end{aligned}
+\end{equation}
+Expand \(I(Q;S)=I(Q;T')+I(Q;S\mid T')-I(Q;T'\mid S)\).
+Translation and conditional independence give
+\[
+\begin{aligned}
+ I(Q;T')&=H(T'\mid D)+I(D;T')-H(W'\mid D)-I(D;L)+I(Q;L),\\
+ I(Q;T'\mid S)&=H(M\mid D)+I(D;M\mid S)-H(W'\mid D)-I(D;M\mid Q,S).
+\end{aligned}
+\]
+Here \(D,Q,S\) determine the very same \(B\) that enters \(M\).
+Subtract and use \(H(T'\mid D)-H(M\mid D)=I(Z;T'\mid D)\).
+
+There is a useful check on this calculation. Even for arbitrary
+dependence, adding \(I(W';Z,B\mid D)\) to the left of
+\eqref{eq:shared} makes it an identity. Expand every information
+density in joint code lengths. Among the cancellations are the
+observations \((Z,T',D)\) and \((D,M,S)\), which have identical
+fibers. The residual is
+\[
+ h(W',D)+h(Z,B,D)-h(W',Z,B,D)-h(D).
+\]
+The equality with this correction is proved pointwise for finite
+laws with rational observations in
+\texttt{Erdos52.Information.shared\_noise}. Conditional independence
+makes the correction zero in the application.
+
+Restrict to a positive-mass cell before generating noise. Given \(D,R\)
+resample \(k\) independent \(Z_a\) from the restricted law, with
+independent \(B_a\) from the original conditional kernel given \(R\).
+Let
+\[
+ Q_a'=Z_a+B_a,\quad S_a=D+Z_a,\quad W_j'=\sum_{a=1}^j Q_a',
+ \quad T_j'=D+W_j',\quad J_j'=\cI_F(D;T_j'\mid R).
+\]
+Use \eqref{eq:shared} for steps \(a=2,\ldots,k\) with \(W'=W'_{a-1}\).
+The loss \(\cI_F(D;W'_{a-1}+B_a\mid S_a,R)\) is at most
+\((a-1)q_i\), by giving the prefix vector and using independence
+given \(D,R\). The first term on the right of \eqref{eq:shared}
+is at least the restricted slope \(\rho_F(Z\mid D,R)\).
+Put \(C_i=g-a_i=\ii(D;Z\mid R)\). With bars denoting selected
+averages, \eqref{eq:filtered} and the chain rule give
+\[
+ \overline E_{i+1}\ge\cH_F(Z\mid R)-\overline C_i-\rho_F(Z\mid D,R),
+ \qquad
+ \cI_F(Q;S\mid R)=\cH_F(Z\mid R)-\overline E_i-\overline\eta_i .
+\]
+Combine these and sum \eqref{eq:shared}. Suppressing bars on limiting
+cell values yields
+\begin{equation}\label{eq:onestep}
+ E_{i+1}\ge E_i+\overline\eta_i-C_i
+       -\frac{J_1'-J_k'}{k-1}-\frac{k}{2}q_i.
+\end{equation}
+Only the newly resampled copies are assumed independent in this law.
+
+\subsection{Three upper bounds}\label{sec:three}
+For an active step and any fixed \(k\ge3\) we claim
+\begin{equation}\label{eq:fees}
+\begin{aligned}
+ F_i&\le F^0_{i,k},\quad F_i\le F^1_{i,k},\quad F_i\le F^3_{i,k},\\
+ F^0_{i,k}&=\frac{z-1-\lambda+d_i}{k-1}
+       +\left(1-\frac1{k-1}\right)g
+       +\left(\frac k2+1+\frac1{k-1}\right)q_i,\\
+ F^1_{i,k}&=F^0_{i,k}+\frac{T-2\lambda-\sigma+kq_i}{k-1},\\
+ F^3_{i,k}&=F^1_{i,k}-q_i+\frac{l_i}{k-1}
+                   +\pp{q_i-\frac{1-d_i}{k-1}} .
+\end{aligned}
+\end{equation}
+To bound the difference \(J_1'-J_k'\), subtract the first conditional
+entropy from the last. The first is at least \(f-d_i+r\) in mean,
+because \(T_1'\) is \(S_1\) plus independent noise given \(R\).
+For the last use \eqref{eq:twoends} with \(M=W_k'\), together with
+\(\cI_F(D;M\mid R)\le kq_i\). Thus
+\[
+ J_1'-J_k'\le z-y-f+d_i-C_i+kq_i
+\]
+in cell means. Insert in \eqref{eq:onestep} and use
+\(C_i\le g,\ f\ge1,\ y\ge\lambda\) to obtain \(F^0\).
+
+For the other bounds we give the endpoint calculation separately.
+Let \(R'\) contain \(P\) and let a test edge have its restricted
+marginal with \(D,R'\), independently of the extension \(M\) given
+\(D,R'\), up to negligible normalized information. Suppose \(X\)
+was independent of \(V,R'\) before restriction. Write
+\(T'=h_F(V\mid R')\), \(b'=h_F(V\mid D,R')\), \(r_M=\cI_F(D;M\mid R')\),
+and \(e=\cI_F(A_X;V,R',M)\). Then
+\begin{equation}\label{eq:last}
+ \cH_F(D\mid D+M,R')\le N-\Astar-\overline{b'}+r_M+e .
+\end{equation}
+Indeed \eqref{eq:visible} for \(X,M/V,(V,R')\) implies
+\(\cI_F(X;A_X\mid D+M,V,R')\le a-\Astar+e\).
+Use \eqref{eq:switch} on \(X\) with labels \(A_X,R'\) and offset \(M\).
+The conditional scale length given \(X,M,A_X,R'\) is at least
+\(T'-\ii_F(D;M\mid R')\) to negligible error, by the chain rule
+and the test-edge independence. Since \(N-a>T\ge T'\), this bounds
+\(\cH_F(X\mid D+M,V,A_X,R')\) by \(N-a-\overline{T'}+r_M\).
+Add the two bounds. Removing \(V\) increases the remaining entropy
+of \(D\) by at most \(\overline{T'}-\overline{b'}\), proving
+\eqref{eq:last}.
+
+First drop the old records down to \(R'=P\), retaining \(D,M,P\),
+and draw a new test edge given \(D,P\) from its restricted marginal.
+Now \(e\le r_M\le a_i+kq_i\), so
+\[
+ J_1'-J_k'\le z-\sigma-f-y-2b+T+d_i-g+2a_i+2kq_i .
+\]
+In \eqref{eq:onestep} the coefficient of \(a_i\) in the cost is
+\(-1+2/(k-1)\le0\). This proves \(F^1\).
+
+Next retain \(R'=R\) and complete the test edge given \(D,R\)
+independently of the \(k\) draws. Set
+\(\cQ_j=(Q'_1,\ldots,Q'_j)\), \(\delta=\cI_F(D;\cQ_k\mid V,U,R)\).
+Here \(b'=b-l_i+a_i\), \(T'=T-l_i\), \(r_M\le kq_i\), and
+\[
+ e\le\cI_F(U;\cQ_k\mid V,R)
+ \le\cI_F(D;\cQ_k\mid R)-\delta\le kq_i-\delta.
+\]
+The first step uses absorption after \(U\), with \(V,R\) given,
+and the second uses the independence of the extra edge given \(D,R\).
+
+Put \(\tau_R=h_F(V\mid S,R)-2r\succeq0\) on the test edge.
+The first endpoint entropy is at least the average of
+\(f-d_i+r+\tau_R\). For the last prefix loss we may replace \(S_k\)
+by \(S\) since only the first \(k-1\) observations are involved.
+Write
+\[
+ b_-=\ii_F(D;\cQ_{k-1}\mid S,R),\qquad
+ \delta_-=\ii_F(D;\cQ_{k-1}\mid V,U,R).
+\]
+We have \(b_-\preceq(k-1)q_i\) by the individual cell bounds and
+conditional independence. Wherever \(f-d_i-\delta_-\) has a positive
+margin, \eqref{eq:reverse} with the prefix included gives
+\(b_-\preceq\tau_R+\delta_-\). Else use
+\(\delta_-\ge1-d_i-o(1)\), letting the margin tend to zero. Thus
+\[
+ b_--\delta_--\tau_R\preceq\pp{(k-1)q_i+d_i-1}.
+\]
+The last prefix loss is at most \(\overline{b_-}\) and
+\(\overline{\delta_-}\le\delta\). Hence in \eqref{eq:onestep}
+the last charge \((k-1)q_i\) before division is replaced by the
+positive part above, after cancelling \(\delta,\overline{\tau_R}\).
+The endpoint term \(2a_i\) is replaced by \(l_i-a_i\).
+Discard the nonpositive contribution of \(a_i\) to obtain \(F^3\).
+All three bounds have used the same original cell.
+
+\subsection{Rows with two-term summands}
+For X and Y only, write \(G_0=\gh\) for the cap, so \(g\le G_0\).
+The following scalar calculation suffices. Start at \(A_0=0\) and set
+\[
+ P_i(k)=\frac{z_2-2-\lambda+iG_0}{k-1}+(1+k/2)G_0 .
+\]
+For an initial segment of steps and then the remaining steps use,
+respectively,
+\begin{equation}\label{eq:two}
+ A_{i+1}=
+ \begin{cases}
+ \min(A_i+2+2\lambda-T,\,2+\lambda+s-G_0)-P_i(k)-iG_0,\\
+ A_i+T-G_0-P_i(k)-2iG_0 .
+ \end{cases}
+ \quad A_J\le z_2-T+\lambda+JG_0 .
+\end{equation}
+There is no activity condition here. Indeed \(h(Z\mid S,R_i)\)
+is always at least \(f+r-ig\) by the original edge and data processing.
+The two lower bounds of Section~\ref{sec:terminal} now use \(ig\)
+in place of \(d_i\), \(s\) in place of \(t\), and \(f\ge2\).
+In particular \(\eta_i\succeq T-2ig\) since the scale in these rows
+is at most two. The first endpoint proof of \eqref{eq:fees} uses
+\(z_2,2,ig\) in place of \(z,1,d_i\). Bound \(q_i\) by \(g\),
+cancel the \(+g\) in the first lower bound and only then replace
+\(g\) by \(G_0\). On the first step keep \(y-\lambda\) from the
+term \(f+y\). Subsequent steps preserve this surplus in the branch
+containing \(E_i\), or supply it again in the constant branch.
+Thus \(E_J\ge A_J+y-\lambda\). Applying \eqref{eq:twoends} to
+\(Z\) with noise \(B_J\) gives \(E_J\le z_2-T+y+JG_0\), proving
+\eqref{eq:two}. The value of \(y\) is aligned by the one-edge colors.

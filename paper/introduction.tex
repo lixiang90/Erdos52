@@ -1,0 +1,76 @@
+\section{Statement and proof strategy}\label{sec:intro}
+For a finite set \(A\) of integers write \(A+A=\{a+b:a,b\in A\}\)
+and \(AA=\{ab:a,b\in A\}\). Erd\H os and Szemer\'edi
+\cite{ES,problem} ask whether the larger cardinality always grows as
+\(|A|^{2-o(1)}\). We address the two-fold problem only.
+
+For a rational projective point \(u\), take primitive integral coordinates.
+Write \(h_{\rm pr}(u)=\log\max_i |u_i|\), and let \(T(u)\) be the set of
+prime divisors of the product of the coordinates when they are nonzero.
+Write \(\wt(J)=\sum_{p\in J}\log p\).
+\begin{hyp}[G]\label{hyp:g}
+Fix \(b\ge2\) and \(L\ge0\). Let \(R\) be a finite nonempty set of
+rational points in \(\bbP^b\) with \(\sum_{i=0}^b u_i=0\) and all
+coordinates nonzero. Suppose that every subset of at most \(b\) points
+is linearly independent in homogeneous coordinates. If
+\[
+ \wt\bigg(\bigcup_{u\in R}T(u)\bigg)
+       \le L\big(1+\min_{u\in R} h_{\rm pr}(u)\big),
+\]
+then \(|R|\) is bounded by a constant depending only on \(b,L\).
+\end{hyp}
+Appendix~\ref{sec:geometry} gives our argument for G from the
+rational-point case of the truncated Vojta inequality in \cite{V}.
+Readers interested only in the combinatorial deduction can take G as
+their starting point.
+\begin{thm}[Conditional sum--product estimate]\label{thm:main}
+Assume G. For every \(\eps>0\) there is a \(c_\eps>0\) such that
+every nonempty finite \(A\subset\bbZ\) satisfies
+\begin{equation}\label{eq:goal}
+ \max\{|A+A|,|AA|\}\ \ge\ c_\eps |A|^{54/29-\eps}.
+\end{equation}
+\end{thm}
+The exponent falls short of \(2\) by \(4/29\). The small constant
+\(c_\eps\) is ineffective in this argument.
+
+\paragraph{Contradiction setup.}
+Fix \(2/15<x<1\). Suppose there are positive integer sets of
+arbitrarily large sizes \(n\) with both cardinalities at most \(n^{2-x}\).
+Throughout the proof let
+\[
+ \ell=x\log n,\qquad N=1/x,\qquad N_0=29/4,\qquad N<15/2.
+\]
+Thus the sets have logarithmic size \(N\) in units of \(\ell\), and
+both two-fold images have logarithmic size at most \(N-1\).
+We first obtain constraints at the actual \(N\), then show that
+these force \(N>N_0\). Thus no such sequence exists when \(x>4/29\).
+Given \(\eps>0\), use
+\(x=\min(1/2,4/29+\eps)\). There is then an integer \(m\ge1\) beyond
+which the larger image of a positive set has size greater than
+\(n^{2-x}\). For \(|A|>1\), either the positive part of \(A\) or
+the reflection of the negative part has at least \(|A|/3\) elements.
+Reflection preserves both image sizes. Small sets, including \(\{0\}\),
+have a nonempty image. Thus \(c_\eps=(3(m+1))^{-(2-x)}\) suffices.
+
+\paragraph{Where the exponent enters.}
+Recovery of rational summands with small information cost leads to
+a constraint on a path whose steps are products of random variables.
+We apply this constraint to the two endpoints of each step.
+The basic experiment uses independent summands \(X,Y\) and a partially
+observed scale \(V\). The two endpoints \(D=VX\) and \(Z=VY\)
+share information through \(V\). We sample many such edges first
+around \(Z\), then around \(D\). A long sum added to an endpoint
+measures the information about that endpoint which persists under
+addition. Varying the number of previous observations in that sum
+separately on each edge gives the comparison in
+\eqref{eq:mixed}. The number \(29/4\) is a rational test value
+for which the resulting finite constraints are inconsistent.
+No optimality among all such tests is asserted.
+
+\paragraph{Logical scope.}
+The finite contradiction is a theorem over ordered fields.
+The passage from a sequence of sets to a real solution of one
+of these systems is the main mathematical claim that still needs
+independent checking. In the Lean files this passage appears explicitly
+as the argument \texttt{EntropyReduction}. In particular the Lean build
+alone does not establish Theorem~\ref{thm:main}.

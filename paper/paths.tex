@@ -1,0 +1,248 @@
+\section{Switching scales and following paths}\label{sec:paths}
+We use three path estimates. Every resampling below uses the indicated
+conditional distribution in the law currently being considered.
+
+\begin{lem}[Switching]\label{lem:switch}
+For a hidden \(V>0\) given \(C\), let \(X,B\) be arbitrary correlated
+rational variables of fixed polynomial support. Then
+\begin{equation}\label{eq:switch}
+ h(X\mid V,VX+B,C)\preceq
+ \pp{h(X\mid C)-h(V\mid X,B,C)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+Restrict to a putative positive-mass violation with a fixed margin.
+The left side then has a positive lower bound. Hold \(C\) fixed, draw
+\((X_0,B_0)\) from its marginal, and for \(1\le i\le k\) draw
+\[
+ V_i\mid X_{i-1},B_{i-1},C,\qquad
+ X_i\mid V_i,Q_i,C,\quad
+ Q_i=V_iX_{i-1}+B_{i-1},\quad B_i=Q_i-V_iX_i.
+\]
+Each half-step preserves its prescribed marginal. Given the initial
+state and \(C\), the entropy of the list of \(V_i,X_i\) is \(k\)
+times the sum of the two corresponding conditional entropies. Reveal
+all \(X_i\) at cost at most \(kH(X\mid C)\) and reveal \(B_k\).
+The remaining unknowns satisfy
+\[
+ B_k-B_0=\sum_{i=1}^k V_i(X_{i-1}-X_i).
+\]
+A nonempty zero subsum on the right, including the full sum, requires
+the last \(X_i\) used to hit a value specified before its draw.
+The probability tends to zero for fixed \(k\). Thus \eqref{eq:er}
+and hiding recover the scales at negligible normalized cost. Divide
+by \(k\) and let it grow to remove the terminal cost. This contradicts
+the strict margin after recalculation on the event.
+\end{proof}
+
+For an increment \(D\) that is a fixed product of our types and
+a fresh mixed product \(W_0\), the following version will be useful,
+even with correlated \(Z,R\):
+\begin{equation}\label{eq:addswitch}
+ h(Z\mid Z+D,R)\preceq
+ \pp{h(Z\mid R)-h(D\mid Z,DW_0,R)} .
+\end{equation}
+Apply \eqref{eq:switch} with scale \(W_0\), input \(Z\), offset \(W_0D\)
+and labels \(R,J_0=W_0K'\), using a still longer product \(K'\).
+Given \(W_0D\), coding \(W_0\) is equivalent to coding \(D\).
+The additional \(J_0\) costs negligible information by the
+complementary-product bound, even with \(Z,R\) given, since its fresh
+noise is independent given \(W_0\). If the old marginal was first
+restricted, apply this estimate before restriction.
+
+\subsection{Two endpoints on one edge}\label{sec:edge}
+Take a hidden prior \((V,P)\), and independent fresh \(j\)-term
+sums \(X,Y\). Use the notation
+\begin{equation}\label{eq:edge}
+\begin{gathered}
+ D=VX,\quad Z=VY,\quad U=X+Y,\quad S=D+Z,\quad f=h(Y\mid U),\\
+ T=h(V\mid P),\quad b=h(V\mid D,P),\quad y=h(V\mid Z,P),\\
+ g=\ii(D;Z\mid P),\quad r=h(V\mid D,Z,P)=y+b-T+g,\quad
+ G=h(V\mid S,P).
+\end{gathered}
+\end{equation}
+The identity for \(r\) uses conditional independence given \(V,P\).
+For any old label \(C\) write \(r_C=h(V\mid D,Z,P,C)\) and
+\(f_C=h(Z\mid S,V,P,C)\). Take an independent long sum \(K\) of
+\(j\)-term blocks. By \eqref{eq:absorb}, \(Y+K\) gives negligible
+information on \(Y\) after \(U\), also given \(V,P,C\).
+Apply \eqref{eq:switch} to \(Z\) with scale \(1/V\), offset \(K\)
+and labels \(S,P,C\). This gives
+\[
+ f_C\preceq\pp{h(Z\mid S,P,C)-r_C}
+   =\pp{f_C+h(V\mid S,P,C)-2r_C}.
+\]
+Consequently on any part with \(f_C\) bounded away from zero,
+\begin{equation}\label{eq:reverse}
+ h(V\mid S,P,C)\succeq2r_C,\qquad
+ h(Z\mid S,P,C)\succeq f_C+r_C .
+\end{equation}
+With \(C\) empty, \(f\succeq1\), by revealing all but one single
+on each side and using the image bound and maximum atom.
+Thus \(G\ge2r\) in the limit and
+\(h(Z\mid S,P)=f+r+\tau\), where \(\tau=G-2r\).
+
+Doubling the block length gives
+\begin{equation}\label{eq:double}
+ h(V\mid VY_j,P)\preceq 2T/3 .
+\end{equation}
+Indeed, if it exceeds \(2T/3+\eta\) with positive probability, two
+independent draws given \(V,P\) both succeed with positive probability
+by Jensen. Then \(G\succeq 2(y+b-T)\) exceeds \(2T/3+3\eta\)
+on a positive fraction. Repeat a fixed number of times to contradict
+\(G\preceq T\) on any bounded range of \(T\).
+For \(V=Y_1\) we have \(R_{11}\succeq1\) by the product bound, so
+\(t\ge3/2\).
+
+For \(j=2\) we need \(f\succeq2\). Pair four independent singles as
+\(S_i=X_i+X'_i\), \(f_i=h(X_i\mid S_i)\), \(i=1,2\). With
+\(Z_0=X_1+X_2\), \eqref{eq:addswitch} and \eqref{eq:label} give
+\[
+ h(X_1\mid Z_0,S_1,S_2)\preceq h(X_1\mid Z_0,S_1)
+ \preceq\pp{f_1-t}.
+\]
+Hence \(h(Z_0\mid S_1+S_2)\succeq f_1+f_2-\pp{f_1-t}\succeq2\).
+
+For a product \(D=VX\) the cost of a fresh multiplicative observation
+with sufficiently long mixed noise satisfies
+\begin{equation}\label{eq:price}
+ \ii(D;DW_0\mid P)\preceq h(X)-s_j,\qquad s_1=t,\quad s_2=s .
+\end{equation}
+Give separate independent observations of \(V\) and \(X\), then multiply
+them. Their costs add by independence, the first vanishes by hiding,
+and the second satisfies the bound by \eqref{eq:label}.
+Further fresh factors decrease information. Additional old labels and
+positive-probability restrictions are allowed by data processing and
+the comparisons of Section~\ref{sec:obs}.
+
+\subsection{A path and its internal subdivisions}
+For labels \(R\), increment \(D\) and state \(M\), start with the
+correct conditional law of \(M_0\) and repeat
+\[
+ D_a\mid M_{a-1},R,\qquad L_a=M_{a-1}+D_a,\qquad
+ D'_a\mid L_a,R,\qquad M_a=L_a-D'_a .
+\]
+Here the second draw uses the conditional law of \(D\) given \(M+D,R\).
+The normalized entropy per pair given \(M_0,R\) is
+\(\cH(D\mid M,R)+\cH(D\mid M+D,R)\). If both half-steps have
+vanishing average guessing probability, no nonempty signed sublist
+sums to zero with appreciable probability, by the last-draw argument.
+The full sum is \(M_k-M_0\). Revealing the terminal state has bounded
+normalized cost independent of \(k\). Apply \eqref{eq:er} with fresh
+noise on each increment and amortize this terminal cost. For \(D=VX\)
+with a single \(X\) and \(P\) included in \(R\), the result is at
+most \(2(N-t)\) by \eqref{eq:price}.
+
+We can subdivide a path increment into summands before using recovery.
+Use one common independent outer multiplier \(W^*\) with the law of
+\(W\) and a still longer label \(J^*=W^*K'\). Suppose a scaled parent
+is \(B=\Lambda(H_1+H_2)\) with scaled children \(B_i=\Lambda H_i\).
+Here \(\Lambda=W^*V\) and \(P^*=(P,J^*)\), or just \(\Lambda=W^*\)
+and \(P^*=J^*\). The prior is hidden by separately hiding the factors.
+For independent unscaled blocks in the original law the split costs
+\begin{equation}\label{eq:split}
+ h(B_1\mid B,P^*)=h(H_1\mid H_1+H_2)+h(\Lambda\mid B,P^*)
+                         -h(\Lambda\mid B_1,B_2,P^*).
+\end{equation}
+The last difference is asymptotically nonnegative. For two equal
+children with a total of two or four leaves, \eqref{eq:reverse}
+gives at least half of \(h(\Lambda\mid B,P^*)\). Revealing \(V\)
+if present and dropping \(J^*\) after \(W^*(H_1+H_2)\) gives the lower
+bound \(s/2\) or \(q/2\), respectively. The first term in
+\eqref{eq:split} is at least one in our limiting sense for any
+nonempty children. These bounds pass to a fixed positive-mass
+selection of the unscaled data, with the first term recalculated.
+
+Sample the children separately for each parent from the actual
+one-parent marginal given only the scaled parent and \(P^*\). In
+particular the kernel never reads the true scale or the rest of the
+path. Each child has the required marginal with \(P^*\), and the
+conditional entropies of these draws add. The scaled leaves recover
+the increments given \(W^*\). A zero sublist taking only part of a
+root has a deepest partially taken node. It takes exactly one full
+child there, forcing this child to hit a value determined outside the
+split. Condition on the ancestors and all branches outside that node.
+The average guessing probability tends to zero by \eqref{eq:split}.
+Whole-root sublists have already been excluded. Thus the leaves can
+be used in \eqref{eq:er}, each at cost at most \(N-t\). The terminal
+label now specifies \(W^*(M_k-M_0)\).
+
+Put \(z=N-2t\), \(z_1=z\), \(z_2=2z-1-s\).
+For \(D=VX\) with \(j=1,2\), \(T\le z_j\), and \(P\) included in \(R\),
+we obtain the density inequality
+\begin{equation}\label{eq:twoends}
+ h(D\mid M,R)+h(D\mid M+D,R)\preceq h(X)+z_j .
+\end{equation}
+Indeed \(h(D\mid R)\preceq h(X)+T-b\), so a violation by a fixed
+margin requires both terms to be bounded away from zero. Restrict
+to that event and use the path above. For \(j=2\) write
+\(l=h(X_1\mid X)\eqas2N-h(X)\succeq1\). Each half-step gains
+\(l+s/2\) on splitting, so the upper bound is
+\(4(N-t)-2l-s\preceq h(X)+z_2\) in event averages. This excludes
+a strict violation. The statement permits first selecting an event
+and then adjoining \(M\) by any kernel, since the increment marginal
+is preserved.
+
+\subsection{Information at both endpoints}\label{sec:both}
+Define
+\[
+ \sigma=s/2+q/4,\qquad \Astar=2t+\sigma,\qquad
+ \Delta=N-1-3t-\sigma .
+\]
+If \(Y\) is a single, \(A_Y=Y+K\) with fresh long single sum \(K\),
+and \(M,C\) are arbitrary old variables, then on any fixed
+positive-mass selection \(F\) before \(K\),
+\begin{equation}\label{eq:visible}
+ \cI_F(A_Y;M,C)+\cI_F(A_Y;M+Y,C)\ge\Astar .
+\end{equation}
+To prove this, take \(d\) independent restricted triples, \(4\mid d\),
+and four extra pairs \(Y_i,M_i\) of independent unrestricted singles
+with constant labels. Put \(m=d+4,\ U=\sum Y_i,\ L=\sum M_i\)
+and \(\mathbf C=(C_i)_i\).
+For \(J_i=(M_i,C_i)\) or \((M_i+Y_i,C_i)\), expand in order, giving
+the four padding positions first and the previous singles at each step.
+Independence across positions gives
+\[
+ \cI(U;(J_i)_i)\le O(1)+\sum_{i=1}^d\cI_F(J;Y+K^F_{d-i})
+                =d\cI_F(J;A_Y)+o(d)
+\]
+where \(K^F\) uses the selected marginal. The last equality uses
+Ces\`aro averaging and \eqref{eq:filtered}.
+
+Apply the path to \(U,L,\mathbf C\). Revealing all but one padding pair
+leaves a single in the first draw, or two singles with known sum in
+the second. The latter average hit probability is at most
+\(|A+A|\|\mu\|_\infty^2=o(1)\). Split each scaled root using balanced
+groups of four at the bottom, joined by an arbitrary binary tree.
+The first terms in \eqref{eq:split} telescope in expectation. Each root
+gains at least
+\[
+ mN-\cH(U)+(m/4)(s+q/2)
+\]
+since there are \(m/2\) pairs and \(m/4\) groups of four. Comparing
+the two half-steps with \(2m(N-t)\) gives
+\(\cI(U;L,\mathbf C)+\cI(U;L+U,\mathbf C)\ge m\Astar\).
+Divide by \(d\) and increase \(d\) to obtain \eqref{eq:visible}.
+In taking these limits the errors in the positive gains and leaf
+costs involve at most four selected positions each. Their sum is
+\(O(m\Pr(F)^{-4}\eta)\) for underlying mean error \(\eta\).
+At larger nodes only the nonnegative gain is used. This permits the
+Ces\`aro limit within each sequence and removal of \(\eta\) in the
+outer limit. The path and tree are fixed at every application of
+recovery.
+
+Taking \(M\) to be an independent long sum gives \(a\ge\Astar\).
+On the other hand \(h(Y\mid X+Y,A_Y)\eqas f\succeq1\) by absorption
+for independent singles \(X,Y\). Apply \eqref{eq:addswitch} with
+\(Z=Y,D=X,R=A_Y\) to get \(1\le\pp{N-a-t}\). Hence
+\begin{equation}\label{eq:budget}
+ \Astar\le a\le N-1-t,\quad 0\le a-\Astar\le\Delta,\quad
+ 3/2\le t<13/6.
+\end{equation}
+In particular \(z\ge1+t+\sigma\) and \(z_2\ge1+2t+q/2\).
+All applications of \eqref{eq:twoends} satisfy its size condition. For \(Y\) originally independent
+of \(C\), \eqref{eq:visible} also gives
+\begin{equation}\label{eq:visible2}
+ \cI_F(Y;A_Y\mid M+Y,C)\le a-\Astar+\cI_F(A_Y;M\mid C),
+\end{equation}
+by the chain rule, \eqref{eq:concentrate} and the event comparison.

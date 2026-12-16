@@ -1,0 +1,164 @@
+\section{Exact elimination and verification scope}\label{sec:cert}
+
+\subsection{Encoding the inequalities}
+All remaining variables are real scalars. An inequality is stored as
+an affine form required to be nonnegative. A list of alternatives
+requires at least one such form to be nonnegative. Thus, for example,
+\(ig<1\Rightarrow A\ge\min(B,C)\) becomes the single clause
+\((ig-1,A-B,A-C)\). Equality in a guard always permits skipping.
+The full rational construction is in
+\texttt{certificates/check\_mixed\_layers.py} in \cite{repo}.
+Here we specify its parameters and relaxations so the translation
+can be inspected separately from the arithmetic.
+
+Use the nonnegative slack \(\Delta\), \(t\ge3/2\),
+\eqref{eq:base} and Table~\ref{tab:cells}.
+The cases, in order, are \(t\ge2\), \(t\le2\) with \(q=2\),
+\(t\le2\) with \(q<2,\ s=2\), and the remaining case.
+In the third case include the nonnegative cap for X. In the second
+and third cases only the following two coarse consequences for A
+are needed in addition to the base constraints.
+
+\paragraph{Five steps.}
+If \(4g<1\), start with \(A_0=0\) and iterate for \(0\le i\le4\)
+\[
+ A_{i+1}=\min(A_i+\Bstar,\Cstar)-P-\frac{k}{k-1}ig .
+\]
+In each of the following tests require \(A_5\le z-\sigma-\lambda+6g\):
+\[
+\begin{array}{ll}
+ k=7,&P=(z-1-\lambda)/6+(9/2)g,\\[2pt]
+ k=5\ \text{in A},\quad k=7\ \text{in B},
+ &P=(\Ustar+kg)/(k-1)+(1+k/2)g .
+\end{array}
+\]
+These are \eqref{eq:req} with \(F^0,F^1\), respectively, using
+\(q_i\le g\) and \(d_i\le ig\). For the last step retain
+\(4g-d_4\) of the improvement until using \(d_5\ge d_4\) in
+\eqref{eq:cap}. More explicitly
+\(E_5\ge A_5+k(4g-d_4)/(k-1)\), which gives the stated upper bound.
+
+\paragraph{Two-term rows.}
+Use the recurrence \eqref{eq:two}. In X take three steps with \(k=9\)
+and four with \(k=10\), changing to the second branch after step three.
+In Y take four steps with \(k=11\) and four with \(k=12\), changing
+after step two. Expand the nested minima as lists of affine forms.
+Use Y in the high and interior systems, and X only in the interior.
+
+\paragraph{Single-term rows.}
+In the high and interior systems use both A and B, with \(J=10\).
+Use \eqref{eq:local} with \(a_i\) eliminated by weakening
+the bounds, and include monotonicity, concavity of \(d_i\), and
+\eqref{eq:cap}. Use \eqref{eq:transfer} for adjacent indices, also
+retaining the last inequality for \(1\le i\le3,\ j=4\) and
+\(i=2,j=3\). Use \eqref{eq:keep} for \(1\le i=j\le5\) and
+\(1\le i\le3,\ i<j\le5\). Use \eqref{eq:direction} at
+\(i=3,4,5,6,7,9\). The positive parts there form a suffix by
+monotonicity. Permit skipping if \(T-1-\lambda+d_1-g\ge0\).
+Otherwise the first two terms vanish, and the sum equals the maximum
+of zero and all suffix sums starting at index at least two.
+
+For active steps use \(F_i\) of \eqref{eq:req}. The program keeps
+only the first lower bound on \(F_i\) for \(i\le5\) and the second
+for \(i\ge4\), keeping both on the overlap. The inactive \(F_i\)
+may be taken sufficiently negative to satisfy all the finitely many
+upper bounds. Use \(F^1,F^3\) in both systems and \(F^0\) also in
+the high system, at the following values of \(k\):
+\begin{center}
+\small
+\begin{tabular}{@{}crr@{\qquad\qquad}crr@{}}
+\toprule
+\(i\)& A & B & \(i\)& A & B\\\midrule
+0&7,10&7,16,40 &5&7,9,20&8,18,40\\
+1&7,10&7,16,40 &6&7,10&9,20\\
+2&6,10&7,15,40 &7&7,12&10\\
+3&6,9&7,16,36 &8&7,17&14\\
+4&7,10&7,20,40 &9&7,18&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use \eqref{eq:rawfee} with \(l=0\) for \(i\le4\), retaining the
+improved term for \(2\le i\le4\). In A also use \(l=1,2\) for
+\(i\le4\), with the improvement for \(1\le i\le4\).
+Use \eqref{eq:allraw} at \(k=3,4\) in A and \(k=3\) in B.
+Use \eqref{eq:mixed} at \(2\le m\le8,\ l=0,1,2\) in A and
+\(2\le m\le12,\ l=0\) in B. Each \(\Psi_j\) needs only the
+two lower bounds from \(q_i+l_i\) and \((p_i-H)/2\) in the definition
+of \(\theta_i\). The true maximum is a feasible choice for these
+lower bounds, and inactive \(F_i\)'s may be decreased further.
+Thus every retained clause follows from the proposed reduction.
+
+\subsection{Infeasibility}
+\begin{prop}\label{prop:cert}
+At \(N_0=29/4\) none of the four resulting systems has a solution
+in a linearly ordered field. For real \(N\), feasibility of any
+one of the four parametric systems implies \(N>29/4\).
+\end{prop}
+\begin{proof}
+We give finite proof files in \cite{repo}. The verification algorithm
+is as follows. Keep one rational representative for each positive
+ray of forms. At a clause with rows \(r_1,\ldots,r_b\), split by
+which of the retained representatives has maximum value. In child
+\(j\) add \(r_j\ge0\) and all \(r_j-r_i\ge0\). Ties need no separate
+case. A leaf gives a list of available rows with positive integer
+multipliers. Normalize each row to primitive integer coefficients by
+a positive factor. The weighted sum at every leaf has all variable
+coefficients zero and strictly negative constant coefficient. This
+contradicts nonnegativity. Induction on the tree proves infeasibility.
+The exact tree data are in \texttt{check\_mixed\_layers.json.gz}.
+The complete counts before sharing repeated subproofs are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+System & Splits & Leaves & Positive weights\\\midrule
+High &517&781&10,989\\
+CutQ &1&7&32\\
+CutS &1&7&32\\
+Interior &3,247&4,913&93,029\\\midrule
+Total &3,766&5,708&104,082\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a separate kernel check the generated Lean files retain only
+the hypotheses actually used. Each system's rows use one common
+positive denominator, preserving comparisons. Dominance is converted
+to a named row only by a checked positive scaling identity.
+\texttt{Erdos52.Linear} proves correctness of sparse addition,
+nonnegative combinations, and splitting at a maximum.
+\texttt{High.impossible}, \texttt{CutQ.impossible},
+\texttt{CutS.impossible} and \texttt{Interior.impossible} in the
+\texttt{Erdos52} namespace apply these facts to the explicit rows.
+The proofs use kernel reduction of integer expressions. No numerical
+optimization result is used as a proof premise.
+
+For the parametric assertion retain the original expression of each
+used inequality before evaluating \(N\). After positive scaling these
+have the form \(r(\mathbf v)+4aN\ge0\) with \(a\) a nonnegative integer
+and \(r\) integral affine. When \(N\le29/4\) each such inequality
+implies \(r(\mathbf v)+29a\ge0\), including within alternatives.
+\texttt{Erdos52.Parameter} proves this implication, and the four
+\texttt{Family} files verify the specialized coefficients against
+the actual rows in the fixed proof, clause by clause. This yields
+\texttt{Erdos52.threshold}. The files ending in \texttt{-param.txt}
+display the parametric inequalities before specialization.
+\end{proof}
+
+Under G the preceding sections produce a solution in one of the four
+cases from any sequence in Section~\ref{sec:intro}. Proposition
+\ref{prop:cert} forces \(1/x>29/4\), excluding \(x>4/29\). The sign and size argument in that
+section completes the proposed proof of Theorem~\ref{thm:main}.
+
+\paragraph{Formal boundary.}
+The unconditional Lean results cover the four explicit subsystems,
+the parameter bound, the corrected identity of Section~\ref{sec:terminal},
+the scalar telescoping in \eqref{eq:raw}, the weighted summation from
+\eqref{eq:beforecount} and the general
+passage from exclusion of positive examples to \eqref{eq:goal}.
+The theorem \texttt{Erdos52.sum\_product} assumes
+\texttt{EntropyReduction}, which says that arbitrarily large positive
+examples at a fixed \(2/15<x<1\) yield a model of at least one of the
+four parametric subsystems at \(N=1/x\). This premise includes the application of the
+geometric input, the asymptotic probability arguments, the selection
+of cells and the translation to the displayed rows. These steps are
+not kernel-verified. The generator and the human-readable row lists
+make the latter translation available for inspection.

@@ -1,0 +1,186 @@
+\section{Information densities and long observations}\label{sec:obs}
+
+\subsection{Limits and positive-probability restrictions}
+Write \(h(U\mid C)=-\ell^{-1}\log\Pr(U=u\mid C=c)\) at the sampled
+values, and \(\ii(U;B\mid C)=h(U\mid C)-h(U\mid B,C)\). Use
+\(\cH,\cI\) for limits of their expectations. We write \(A\preceq B\)
+if \(\bbE(A-B)_+\to0\), and \(A\eqas B\) for both directions.
+Chain rules hold exactly for these densities. Adding a label increases
+a code length by at most \(1/(e\ell)\) in expected positive part,
+by \(p\log(q/p)\le q/e\) on \(p<q\). This proves data processing
+with \(\preceq\) for Markov chains, and permits omitting observations
+whose normalized mutual information tends to zero. On an event of
+probability at least \(\gamma>0\), recalculating any of the code lengths
+in its conditional law costs \(O(1/(\gamma\ell))\) in mean absolute
+difference, by the same estimate and the entropy of the indicator.
+Conditional independence in the original law thus gives negligible
+conditional information after restriction. We use this fact before
+introducing any fresh noise. We do not assert exact independence in
+a restricted law.
+
+A conditional support of size at most \(n^d\) gives
+\(\Pr(\ell h>d\log n+u)\le e^{-u}\). This gives uniform integrability
+for each fixed input type. In particular, a lower bound by a fixed
+positive constant on \(h(U\mid C)\), up to \(o(1)\) in the above sense,
+forces the best average probability of guessing \(U\) from \(C\) to
+tend to zero. Split at half that lower bound. The same argument applies
+when labels are added before a fresh conditional draw as long as its
+kernel depends only on \(C\).
+
+We use subsequences throughout. For each fixed finite list of
+experiments take \(n\to\infty\) first, extracting joint laws of the
+bounded-in-the-limit densities and limits of normalized entropies.
+A diagonal subsequence suffices for countably many fixed lengths.
+A long sum or product means taking its length to infinity after
+this first limit. A still longer observation is chosen after all
+earlier lengths have been fixed. Strict failures of the displayed
+inequalities are tested on events of positive limiting probability,
+with a fixed strict margin. One can use boxes with null boundaries.
+In an outer extremizing sequence the lower bounds on these probabilities
+are uniform for each fixed box. We pass to finer boxes last. Thus the
+argument uses no recovery estimate uniform in the length of a path or
+of a noise vector.
+
+\subsection{Slopes and absorption}
+For an input \(Z\) given \(R\), write \(K_m\) for the sum of \(m\)
+conditionally independent copies and \(Q_m=Z+K_m\), with fresh copies
+throughout. The increment
+\(\cI(Z;Q_m\mid R)=\cH(K_{m+1}\mid R)-\cH(K_m\mid R)\)
+decreases to a slope \(\rho(Z\mid R)\) by data processing.
+For any fixed noise \(M\) independent of \(Z\) given \(R\),
+\(\cI(Z;Z+M\mid R)\ge\rho(Z\mid R)\). Indeed successive increments
+after \(M\) decrease and their Ces\`aro limit is unchanged since
+\(M\) changes the entropy by at most \(\cH(M\mid R)\).
+There is also absorption in the other direction,
+\begin{equation}\label{eq:absorb}
+ \lim_m\cI(Z;Q_m\mid Z+M,R)=0.
+\end{equation}
+To prove this, add the label \(K_m+K'_m\) with an independent copy.
+It is independent of \(Z,M\) given \(R\). In the positive output
+entropy retain only the sum of the two labels, whose complement to
+\(Q_m\) is \(M+K'_m\). In the noise entropy retain both labels.
+Writing \(H_m=\cH(K_m\mid R)\), \(G_m=\cH(M+K_m\mid R)\), this bounds
+the left-hand quantity before the limit by
+\[
+ H_{m+1}+G_m-G_{2m+1}-2H_m+H_{2m}.
+\]
+This tends to zero since \(G_m-H_m\) decreases to a finite limit and
+the pure increments converge. The argument works in either abelian
+group used below.
+
+Two independent long observations of the same \(Z,R\) give only
+\(o(1)\) more normalized information than one. To see this, give one
+additional fixed shorter observation, apply \eqref{eq:absorb} to each
+long one using their conditional independence, and then increase
+the shorter length. The same comparison holds with any old variable
+\(D\) in place of the input on the information side, by data processing.
+Comparing each code length to the one given both observations and
+using conditional Jensen proves
+\begin{equation}\label{eq:means}
+ \begin{split}
+ h(Z\mid R,Q_m)&\eqas\bbE[h(Z\mid R,Q_m)\mid R,Z],\\
+ \ii(D;Q_m\mid R)&\eqas\bbE[\ii(D;Q_m\mid R)\mid R,Z,D].
+ \end{split}
+\end{equation}
+Thus we can select cells before sampling the noise. Coupling different
+lengths by adding more independent summands shows that the \(L^1\)
+difference of the conditional means is bounded by the drop of the
+normalized information plus \(o(1)\). Consequently a strict violation
+involving limiting means can first be located using sufficiently large
+fixed lengths and then tested with fresh longer observations.
+
+If \(F\) is a positive-probability event chosen before the noise,
+the original kernel obeys
+\begin{equation}\label{eq:filtered}
+ \lim_m\cI_F(Z;Q_m\mid R)=\rho_F(Z\mid R).
+\end{equation}
+The lower bound was proved above. For the upper bound, independently
+mark each noise sample according to its conditional probability of
+belonging to \(F\) given that sample and \(R\). Reveal the marks and
+all terms except a fixed number \(a\) of marked terms. These remaining
+terms have the desired restricted conditional distribution.
+Under \(F\) the probability of \(\Pr(F\mid R)<\eta\) is at most
+\(\eta/\Pr(F)\). For other labels the probability of too few marks
+is at most \(\Pr(\operatorname{Bin}(m,\eta)<a)\). Use the support
+bound on failure, then increase \(m\), decrease \(\eta\), and increase
+\(a\), in that order. This proof also shows that one can compare a
+restricted and an original long observation through their sum. Each
+dominates the sum by data processing and all three have the same
+limiting input information. This transfers to any old variable
+observed through that input.
+
+\subsection{An extremal one-term distribution}
+Let a single draw have law \(\mu\) on the positive set, with
+\(\|\mu\|_\infty\le C/n\), where \(C\) can vary between sequences.
+Write \(Y_j\) for the sum of \(j\) fresh draws. Denote the additive
+and multiplicative slopes of one draw by \(a,N-t\). Thus
+\(a\le N-1,\ t\ge1\) by the two image bounds, and \(h(Y_1)\eqas N\).
+
+Take an outer sequence approaching the supremum of \((N-a)^2+t^2\)
+over all such sequences, with limiting coordinates fixed.
+The two slopes are affine under mixtures with fixed proportions.
+Indeed, for fixed counts of each type, repeated increments in one
+direction are bounded below by the slope of that type, as the other
+count is then fixed. For the upper bound give the two separate sums
+or products. The gap divided by the total count tends to zero.
+Revealing all mixture indicators costs at most one bit per position
+before normalization. Average over the counts, then let their total
+increase. This proves affinity. Strict convexity now implies that
+each component of mass bounded below has the same limiting pair as
+the extremizers. The complement of vanishing mass causes no change
+by boundedness. The argument applies to every positive-probability
+selection of a draw, possibly using other variables, since its
+marginal density is still bounded by a constant times \(1/n\).
+
+For an independent long sum \(K\) and long product \(J\) of singles
+we have, with \(Y=Y_1\),
+\begin{equation}\label{eq:concentrate}
+ h(Y\mid Y+K)\eqas N-a,\qquad h(Y\mid YJ)\eqas t.
+\end{equation}
+Indeed a positive-probability upper deviation can first be selected
+by \eqref{eq:means}. Apply \eqref{eq:filtered} to the selected
+distribution and use the unchanged slopes to exclude it. The means
+then exclude lower deviations.
+
+\subsection{Multiplicative labels}
+Call \((V,P)\) hidden if independent fresh multiplicative noise \(J'\)
+of increasing length makes \(\cI(V;VJ'\mid P)\) tend to zero.
+Old labels may be added, since the noise remains independent given
+the input. Positive-mass restrictions made before the fresh noise
+also preserve this property. The reciprocal is hidden using reciprocal
+noise.
+
+Use the seven types \(Y_1,\ldots,Y_7\). Let \(W\) be a product of
+\(r\) independent copies of each, and set \(P_i=Y_iW\).
+For independent fixed products \(V,B\) of these types the pair
+\((V,VB)\) is hidden. To verify it, write \(H(\mathbf u)\) for the
+normalized entropy of a product with count vector \(\mathbf u\).
+The complementary-product proof of \eqref{eq:absorb} bounds the
+additional information for count vector \(\mathbf m=(m,\ldots,m)\)
+by
+\[
+ H(\mathbf m+\mathbf v)+H(\mathbf m+\mathbf b)
+ -H(2\mathbf m+\mathbf v+\mathbf b)-2H(\mathbf m)+H(2\mathbf m),
+\]
+where \(\mathbf v,\mathbf b\) count the factors of \(V,B\).
+Each directional increment decreases in every coordinate, so both
+increments tend to the same respective infima near \(\mathbf m\)
+and \(2\mathbf m\). Fixing \(r\) before taking a longer product
+therefore gives hiding for \((Y_i,P_i)\). Taking \(r\) large also gives
+\begin{equation}\label{eq:label}
+ h(Y_i\mid Y_iY'_j,P_i)\eqas R_{ij}:=h(Y_i\mid Y_iY'_j),
+ \qquad T_1\eqas t,\qquad T_i:=h(Y_i\mid P_i).
+\end{equation}
+For \(T_1\), use the single factors already in \(W\) for one bound
+and the pure slope lower bound on the last single increment for the
+other. Compare with \eqref{eq:concentrate} by data processing.
+Dropping \(P_i\) in the first assertion uses the fixed product
+\(Y'_j\) as the old noise. Exchanging the factors gives exactly the
+same conditional code length on the same product.
+
+Let \(s,q\) be the minima of the limiting supports of
+\(\min(2,T_2),\min(2,T_4)\), respectively. In particular \(T_2\succeq s\)
+and \(T_4\succeq q\). All support minima in this paper are taken in
+the (subsequential) limiting distribution. They imply lower bounds
+in the sense of \(\preceq\) and give positive probability in every
+fixed neighborhood.

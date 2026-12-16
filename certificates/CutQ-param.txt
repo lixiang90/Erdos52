@@ -1,0 +1,18 @@
+# CutQ with parameter N
+Each row must be nonnegative. For a clause, at least one listed row must be nonnegative.
+Row numbers refer to specialization at N = 29/4.
+
+r2   +2*t -3*u
+r9   +2*s -3*u
+r10   -4*1 -2*gA +2*t +1*u
+r13   -12*1 +4*N -1*q -2*s -8*t
+r27   -2*1 +1*q
+
+c14 Aweak
+  r14   -1*1 +4*gA
+  r15   -212*1 +22*N +482*gA -3*q -6*s +16*t
+  r16   -200*1 +22*N +494*gA -3*q -6*s -8*t
+  r17   -160*1 +20*N +440*gA -3*q -6*s -16*t
+  r18   -40*1 +6*N +124*gA -1*q -2*s -8*t
+  r19   -80*1 +16*N +290*gA -3*q -6*s -32*t
+  r20   -40*1 +14*N +194*gA -3*q -6*s -40*t

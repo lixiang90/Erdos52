@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=29mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15304A}
+\definecolor{accent}{HTML}{00685F}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={A conditional 54/29 sum-product bound for finite sets of integers},
+  pdfauthor={Erdos52 project},bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Erdos52\enspace / \enspace Conditional sum--product bounds}
+\fancyhead[R]{\small\sffamily\color{ink}Research draft}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{hyp}[thm]{Hypothesis}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\bbQ}{\mathbb Q}
+\newcommand{\bbP}{\mathbb P}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\given}{\,|\,}
+\newcommand{\ii}{\iota}
+\newcommand{\pp}[1]{\left[#1\right]_+}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gh}{\widehat g}
+\newcommand{\Astar}{A_*}
+\newcommand{\Bstar}{B_*}
+\newcommand{\Cstar}{C_*}
+\newcommand{\Ustar}{U_*}
+\newcommand{\eqas}{\simeq}
+\newcommand{\repo}{https://github.com/lixiang90/Erdos52}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{accent}ERD\H OS PROBLEM 52\quad / \quad RESEARCH DRAFT}
+\par\medskip\hrule height .6pt\bigskip
+{\raggedright\color{ink}\LARGE\bfseries A conditional \(54/29\) sum--product bound\\[3pt]
+for finite sets of integers\par}
+\medskip\noindent Erdos52 project \hfill \href{\repo}{\small\sffamily Manuscript and proof files}
+\bigskip
+\begin{abstract}
+We give a proposed deduction of a sum--product exponent \(54/29\) from
+a uniform bound on rational points with a common set of prime divisors.
+We relate this hypothesis to a truncated Vojta inequality over \(\bbQ\).
+The combinatorial argument uses entropy recovery on nondegenerate
+additive relations and repeated sampling from conditional distributions.
+In the last comparison, observations of the same centre may use different
+amounts of prior information. This gives weights \(m,m-1,\ldots,2,2\)
+on the noisy observations. Four finite systems of linear inequalities
+and disjunctions remain. We provide integer certificates and Lean proofs
+of their infeasibility. The geometric and entropy reductions are arguments
+on paper and require independent review.
+\end{abstract}
+\tableofcontents
+\bigskip
+\noindent\small\textbf{Status.} This manuscript and the accompanying code
+were developed with OpenAI Codex. The external preprint is used as a
+hypothesis. The authorship of this draft is independent of that preprint.
+All claims about formal verification are limited to the statements
+specified in Section~\ref{sec:cert}.\normalsize
+\clearpage
+\input{introduction}
+\input{recovery}
+\input{observations}
+\input{paths}
+\input{cells}
+\input{layers}
+\input{terminal}
+\input{opposite}
+\input{certificates}
+\appendix
+\input{geometry}
+\begin{thebibliography}{9}
+\bibitem{ES}
+P.~Erd\H os and E.~Szemer\'edi.
+\href{https://metaphor.ethz.ch/x/2025/hs/401-3005-00L/texts/erdos_szemeredi.pdf}
+{On sums and products of integers}.
+In \emph{Studies in Pure Mathematics}, pp.~213--218, 1983.
+\bibitem{problem}
+T.~F.~Bloom, editor. \href{https://www.erdosproblems.com/52}{Erd\H os
+Problems, No.~52}. Problem statement and bibliography.
+\bibitem{V}
+OpenAI.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L252-L296}
+{Vojta's conjecture and strong Bombieri--Lang}.
+Preprint, 11 December 2026, Theorem~A.
+Source revision \texttt{d8a83e95f278}.
+\bibitem{repo}
+Erdos52 project. \href{\repo}{Proof sources and exact certificates}.
+See the version of the repository containing this manuscript.
+\end{thebibliography}
+\end{document}
